@@ -1338,7 +1338,9 @@
       "tcp_accepted": 0,
       "tcp_bytes_received": 0,
       "attack_worked": 0,
-      "actions_seen": {},
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
       "ms_case_duration_median": 1.86
     },
     {
@@ -1356,7 +1358,8 @@
       "tcp_bytes_received": 0,
       "attack_worked": 0,
       "actions_seen": {
-        "KPROBE_ACTION_POST": 5
+        "KPROBE_ACTION_POST": 5,
+        "KPROBE_ACTION_OVERRIDE": 5
       },
       "ms_case_duration_median": 1.31
     },
@@ -1372,7 +1375,9 @@
       "tcp_accepted": 0,
       "tcp_bytes_received": 0,
       "attack_worked": 0,
-      "actions_seen": {},
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
       "ms_case_duration_median": 3.0
     },
     {
@@ -1389,7 +1394,9 @@
       "tcp_accepted": 0,
       "tcp_bytes_received": 0,
       "attack_worked": 0,
-      "actions_seen": {},
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
       "ms_case_duration_median": 3.09
     },
     {
@@ -1406,7 +1413,9 @@
       "tcp_accepted": 0,
       "tcp_bytes_received": 0,
       "attack_worked": 0,
-      "actions_seen": {},
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
       "ms_case_duration_median": 2.92
     }
   ],

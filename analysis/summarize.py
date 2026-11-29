@@ -59,7 +59,7 @@ def norm_falco(rec):
 
 
 def tetra_body(ev):
-    for k in ("process_exec", "process_kprobe", "process_exit"):
+    for k in ("process_exec", "process_kprobe", "process_exit", "process_lsm"):
         if k in ev:
             return k, ev[k]
     return None, None
@@ -74,7 +74,7 @@ def norm_tetra(rec):
     return {"rx": rec["rx_ns"], "t": ts_ns(ev["time"]), "pod": (proc.get("pod") or {}).get("name"),
             "kind": kind, "bin": proc.get("binary", ""), "parent": (body.get("parent") or {}).get("binary", ""),
             "policy": body.get("policy_name"), "args": body.get("args", []),
-            "action": body.get("action"), "label": kind if kind != "process_kprobe" else body.get("policy_name")}
+            "action": body.get("action"), "label": body.get("policy_name") if kind in ("process_kprobe", "process_lsm") else kind}
 
 
 def file_path(e):
