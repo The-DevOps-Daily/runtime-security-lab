@@ -1,0 +1,18 @@
+# BPF LSM: refuse to execute files from /tmp or /dev/shm.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: lsm-exec-tmp
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  lsmhooks:
+    - hook: bprm_check_security
+      args:
+        - {index: 0, type: linux_binprm}
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: Prefix, values: ["/tmp/", "/dev/shm/"]}
+          matchActions:
+            - {action: Override, argError: -1}

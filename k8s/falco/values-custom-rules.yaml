@@ -1,0 +1,27 @@
+# Three custom rules on top of the stable ruleset, written for the three
+# cases the stable rules miss. Loaded from /etc/falco/rules.d.
+customRules:
+  rtsec.yaml: |-
+    - rule: Shell spawned by an application in a container
+      desc: A shell whose parent is neither a shell nor the container runtime.
+      condition: >
+        spawned_process and container and proc.name in (shell_binaries)
+        and not proc.pname in (shell_binaries) and not container_entrypoint
+      output: Shell spawned by an application (parent=%proc.pname cmdline=%proc.cmdline pod=%k8s.pod.name)
+      priority: WARNING
+    - rule: Write below binary dir in a container
+      desc: A file in a binary directory opened for writing inside a container.
+      condition: >
+        open_write and container
+        and fd.directory in (/bin, /sbin, /usr/bin, /usr/sbin, /usr/local/bin)
+      output: File below a binary dir opened for writing (file=%fd.name cmdline=%proc.cmdline pod=%k8s.pod.name)
+      priority: ERROR
+    - rule: Outbound connection to a public address from a container
+      desc: A TCP or UDP connect to anything outside loopback and private ranges.
+      condition: >
+        evt.type = connect and evt.dir = < and container
+        and (fd.typechar = 4 or fd.typechar = 6)
+        and not fd.snet in ("127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
+        and (evt.rawres >= 0 or evt.res = EINPROGRESS)
+      output: Outbound connection (dest=%fd.rip:%fd.rport cmdline=%proc.cmdline pod=%k8s.pod.name)
+      priority: NOTICE

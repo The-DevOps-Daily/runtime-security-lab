@@ -1,0 +1,30 @@
+# BPF LSM version of the file policies: refuse the open of /etc/shadow and
+# any write into a binary directory, whatever syscall or path spelling got there.
+# Needs "bpf" in the kernel's active LSM list (lsm= boot parameter).
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: lsm-file
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  lsmhooks:
+    - hook: file_open
+      args:
+        - {index: 0, type: file}
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: Equal, values: ["/etc/shadow"]}
+          matchActions:
+            - {action: Override, argError: -1}
+    - hook: file_permission
+      args:
+        - {index: 0, type: file}
+        - {index: 1, type: int}
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: Prefix, values: ["/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/", "/usr/local/bin/"]}
+            - {index: 1, operator: Equal, values: ["2"]}
+          matchActions:
+            - {action: Override, argError: -1}

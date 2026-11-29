@@ -57,6 +57,6 @@ case "$cfg" in
 esac
 
 jq -n --arg cfg "$cfg" --argjson round "$round" --arg date "$(date -u +%FT%TZ)" \
-  --arg code "$(cat scripts/*.sh scripts/*.py k8s/*.yaml k8s/*/*.yaml k8s/tetragon/*/*.yaml victim/* | sha256sum | cut -c1-16)" \
+  --arg code "$(scripts/code-sha.sh)" \
   '{config: $cfg, round: $round, date: $date, code_sha: $code}' > "$out/meta.json"
 echo "$cfg r$round: $(jq -c '{qps: .ActualQPS, p50: .DurationHistogram.Percentiles[0].Value, p99: .DurationHistogram.Percentiles[3].Value}' "$out/fixed.json") max=$(jq .ActualQPS "$out/max.json") exec=$(cat "$out/exec.json") dd=$(cat "$out/syscall.json")"

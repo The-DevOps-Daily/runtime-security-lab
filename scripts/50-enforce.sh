@@ -4,11 +4,14 @@
 # view (exit code, output, file left behind), the listener's view (did a TCP
 # connection arrive, with what bytes) and Tetragon's events.
 # Needs the tetragon config installed (scripts/20-tool.sh install tetragon).
-#   50-enforce.sh [REPS]
+#   50-enforce.sh [REPS]          kprobe policies in k8s/tetragon/enforce/
+#   SET=lsm 50-enforce.sh [REPS]  BPF LSM policies in k8s/tetragon/enforce-lsm/
+#                                 (needs "bpf" in /sys/kernel/security/lsm)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 reps=${1:-5}
-out=results/enforce
+dir=k8s/tetragon/enforce; out=results/enforce
+if [ "${SET:-}" = lsm ]; then dir=k8s/tetragon/enforce-lsm; out=results/enforce-lsm; fi
 rm -rf "$out"; mkdir -p "$out"
 
 declare -A CASES=(
@@ -19,11 +22,16 @@ declare -A CASES=(
   [kill-binwrite]="binwrite"
   [kill-connect]="revshell miner"
   [override-connect]="revshell miner"
+  [kill-connect-syscall]="revshell miner"
   [kill-exec-tmp]="miner"
   [override-execve-tmp]="miner"
   [kill-shells]="shell revshell kexec"
+  [lsm-file]="shadow binwrite"
+  [lsm-connect]="revshell miner"
+  [lsm-exec-tmp]="miner"
 )
-ORDER="none kill-shadow-read override-openat override-open kill-binwrite kill-connect override-connect kill-exec-tmp override-execve-tmp kill-shells"
+ORDER="none kill-shadow-read override-openat override-open kill-binwrite kill-connect kill-connect-syscall override-connect kill-exec-tmp override-execve-tmp kill-shells"
+[ "${SET:-}" = lsm ] && ORDER="none lsm-file lsm-connect lsm-exec-tmp"
 
 python3 scripts/listener.py "$out/listener.jsonl" & lpid=$!
 python3 scripts/stamp-tail.py /var/log/tetragon/tetragon.log "$out/events.jsonl" & tpid=$!
@@ -33,7 +41,7 @@ V=$(kubectl -n lab get pod victim -o jsonpath='{.status.podIP}')
 
 for pol in $ORDER; do
   if [ "$pol" != none ]; then
-    kubectl apply -f "k8s/tetragon/enforce/$pol.yaml" >/dev/null
+    kubectl apply -f "$dir/$pol.yaml" >/dev/null
     # wait until the agent reports the policy enabled
     for _ in $(seq 1 30); do
       kubectl exec -n kube-system ds/tetragon -c tetragon -- tetra tracingpolicy list 2>/dev/null \
@@ -58,13 +66,13 @@ for pol in $ORDER; do
       sleep 2; curl -sf "http://$V:8080/cleanup" >/dev/null; sleep 1
     done
   done
-  [ "$pol" != none ] && kubectl delete -f "k8s/tetragon/enforce/$pol.yaml" >/dev/null
+  [ "$pol" != none ] && kubectl delete -f "$dir/$pol.yaml" >/dev/null
   sleep 3
 done
 sleep 3
 
 jq -n --arg date "$(date -u +%FT%TZ)" --arg kernel "$(uname -r)" --arg lsm "$(cat /sys/kernel/security/lsm)" \
-  --arg code "$(cat scripts/*.sh scripts/*.py k8s/*.yaml k8s/*/*.yaml k8s/tetragon/*/*.yaml victim/* | sha256sum | cut -c1-16)" \
+  --arg code "$(scripts/code-sha.sh)" \
   --arg tool "$(helm list -A -o json | jq -c '[.[] | {name, chart, app_version}]')" \
   '{date: $date, kernel: $kernel, active_lsms: $lsm, code_sha: $code, helm: ($tool | fromjson)}' > "$out/meta.json"
 wc -l "$out"/*.jsonl

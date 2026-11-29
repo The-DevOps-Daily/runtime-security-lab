@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install or remove one tool configuration.
-#   20-tool.sh install   <none|falco|falco-all|tetragon-bare|tetragon>
+#   20-tool.sh install   <none|falco|falco-all|falco-custom|tetragon-bare|tetragon>
 #   20-tool.sh uninstall
 # tetragon-bare = chart defaults, no TracingPolicy (exec/exit events only).
 # tetragon      = chart defaults + the two policies in k8s/tetragon/detect/.
@@ -30,9 +30,10 @@ case "${1:-}" in
     uninstall
     case "$cfg" in
       none) ;;
-      falco|falco-all)
+      falco|falco-all|falco-custom)
         extra=()
         [ "$cfg" = falco-all ] && extra=(-f k8s/falco/values-all-rules.yaml)
+        [ "$cfg" = falco-custom ] && extra=(-f k8s/falco/values-custom-rules.yaml)
         helm install falco falcosecurity/falco --version "$FALCO_CHART" -n falco --create-namespace \
           -f k8s/falco/values.yaml "${extra[@]}" --wait --timeout 5m >/dev/null
         kubectl -n falco rollout status ds/falco --timeout=300s

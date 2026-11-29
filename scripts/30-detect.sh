@@ -42,7 +42,7 @@ done
 sleep 5
 
 jq -n --arg cfg "$cfg" --arg date "$(date -u +%FT%TZ)" --arg kernel "$(uname -r)" \
-  --arg code "$(cat scripts/*.sh scripts/*.py k8s/*.yaml k8s/*/*.yaml k8s/tetragon/*/*.yaml victim/* | sha256sum | cut -c1-16)" \
+  --arg code "$(scripts/code-sha.sh)" \
   --arg tool "$(helm list -A -o json | jq -c '[.[] | {name, chart, app_version}]')" \
   '{config: $cfg, date: $date, kernel: $kernel, code_sha: $code, helm: ($tool | fromjson)}' > "$out/meta.json"
 wc -l "$out"/*.jsonl

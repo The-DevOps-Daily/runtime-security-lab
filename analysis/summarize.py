@@ -129,6 +129,7 @@ def detect():
         norm = norm_falco if cfg.startswith("falco") else norm_tetra
         events = [e for e in (norm(r) for r in raw) if e and e["pod"] == "victim"]
         res = {}
+        all_pipe = []
         for name in CASES:
             runs = [c for c in cases if c["case"] == name]
             hits, e2e, pipe, labels, worked = 0, [], [], {}, 0
@@ -144,6 +145,7 @@ def detect():
                 first = min(win, key=lambda e: e["rx"])
                 e2e.append((first["rx"] - c["t0_ns"]) / 1e6)
                 pipe.append((first["rx"] - first["t"]) / 1e6)
+                all_pipe.append(pipe[-1])
                 for e in win:
                     labels[e["label"]] = labels.get(e["label"], 0) + 1
             res[name] = {
@@ -159,12 +161,16 @@ def detect():
                     cfg.startswith("falco") or e["kind"] == "process_kprobe"):
                 outside[e["label"]] = outside.get(e["label"], 0) + 1
         res["_outside_windows"] = outside
+        if all_pipe:
+            q = sorted(all_pipe)
+            res["_event_to_disk_all_cases_ms"] = {
+                "n": len(q), "median": med(q), "p95": round(q[int(0.95 * (len(q) - 1))], 2), "max": round(q[-1], 2)}
         out[cfg] = res
     return out
 
 
-def enforce():
-    d = R / "enforce"
+def enforce(name="enforce"):
+    d = R / name
     cases = jl(d / "cases.jsonl")
     listener = jl(d / "listener.jsonl")
     events = [e for e in (norm_tetra(r) for r in jl(d / "events.jsonl")) if e and e["pod"] == "victim"]
@@ -225,6 +231,8 @@ def overhead():
             ex = json.loads((rdir / "exec.json").read_text())
             sc = json.loads((rdir / "syscall.json").read_text())
             rss = [sum(v["rss_kb"] for v in s["procs"].values()) / 1024 for s in samples]
+            main = [sum(v["rss_kb"] for k, v in s["procs"].items() if k in ("falco", "tetragon")) / 1024
+                    for s in samples]
             errors = sum(v for k, v in fixed.get("RetCodes", {}).items() if k != "200")
             rounds.append({
                 "round": rdir.name,
@@ -242,6 +250,7 @@ def overhead():
                 "syscall_agent_cores": phase("syscall")["agent_cores"],
                 "agent_rss_mb_max": max(rss) if rss else 0.0,
                 "agent_rss_mb_end": rss[-1] if rss else 0.0,
+                "main_agent_rss_mb_max": max(main) if main else 0.0,
             })
         keys = [k for k in rounds[0] if k != "round"]
         out[cdir.name] = {"rounds": rounds,
@@ -270,8 +279,22 @@ def noise():
     return out
 
 
+def check_stamps():
+    """Refuse to summarise interrupted runs or a set recorded with different code."""
+    for group, pattern in (("detect", "*"), ("overhead", "*/r*")):
+        dirs = [d for d in (R / group).glob(pattern) if d.is_dir()]
+        missing = [str(d) for d in dirs if not (d / "meta.json").exists()]
+        if missing:
+            sys.exit(f"interrupted runs (no meta.json): {missing}")
+        shas = {json.loads((d / "meta.json").read_text())["code_sha"] for d in dirs}
+        if len(shas) > 1:
+            sys.exit(f"{group}: runs from different code versions: {sorted(shas)}")
+
+
 if __name__ == "__main__":
+    check_stamps()
     summary = {"detect": detect(), "enforce": enforce() if (R / "enforce").exists() else [],
+               "enforce_lsm": enforce("enforce-lsm") if (R / "enforce-lsm").exists() else [],
                "overhead": overhead() if (R / "overhead").exists() else {}, "noise": noise()}
     (R / "summary").mkdir(exist_ok=True)
     (R / "summary" / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -287,10 +310,17 @@ if __name__ == "__main__":
             lat = f", {r['ms_action_to_disk_median']} ms" if r["ms_action_to_disk_median"] is not None else ""
             cells.append(f"{r['detected']}/{r['runs']} (worked {r['attack_worked']}){lat}")
         md.append(f"| {name} | " + " | ".join(cells) + " |")
+    md += ["", "Alerts outside every case window (harness cleanup and background):", ""]
+    for cfg, res in summary["detect"].items():
+        md.append(f"- {cfg}: {res['_outside_windows'] or 'none'}")
+    md += ["", "Event time to alert on disk, first alert of every detected case:", ""]
+    for cfg, res in summary["detect"].items():
+        if "_event_to_disk_all_cases_ms" in res:
+            md.append(f"- {cfg}: {res['_event_to_disk_all_cases_ms']}")
     md += ["", "## Enforcement (Tetragon)", "",
            "| policy | case | runs | exit codes | output leaked | file left | TCP accepted | bytes to attacker | attack worked |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for r in summary["enforce"]:
+    for r in summary["enforce"] + summary["enforce_lsm"]:
         md.append(f"| {r['policy']} | {r['case']} | {r['runs']} | {r['exit_codes']} | {r['output_leaked']} | "
                   f"{r['file_left'] or '-'} | {r['tcp_accepted']} | {r['tcp_bytes_received']} | {r['attack_worked']} |")
     if summary["overhead"]:
