@@ -95,14 +95,14 @@ Detection, 10 runs per case (runs caught):
 
 Every attack worked in all 10 runs of the `none` config (delivery check in `attack_worked`).
 
-Kernel event to alert on disk, first alert per run: Falco stable median 1.5 ms, p95 21.0 ms, max 24.4 ms; Tetragon with policies median 0.7 ms, p95 1.4 ms, max 3.0 ms.
+Kernel event to alert on disk, first alert per run: Falco stable median 1.5 ms, p95 21.0 ms, max 24.3 ms; Tetragon with policies median 0.7 ms, p95 1.4 ms, max 3.0 ms.
 
 Overhead, median of 3 rounds, relative to no agent:
 
 | | falco | falco-all | tetragon-bare | tetragon |
 | --- | --- | --- | --- | --- |
 | nginx max req/s (1 CPU) | -11.9% | -12.7% | -0.1% | -21.5% |
-| fork+exec per second | -12.5% | -12.3% | -27.6% | -30.4% |
+| fork+exec per second | -12.4% | -12.3% | -27.6% | -30.4% |
 | 1-byte read+write pairs per second | -15.3% | -14.8% | -0.5% | -81.3% |
 | mean request at 2,000 req/s (none: 0.396 ms) | 0.428 ms | 0.425 ms | 0.398 ms | 0.469 ms |
 
@@ -114,11 +114,11 @@ A second session (`overhead-extra/`, 2 rounds) isolates the file-access policy: 
 
 BPF LSM (`enforce-lsm/`, after `70-enable-bpf-lsm.sh`): `lsm-file`, `lsm-connect` and `lsm-exec-tmp` returned EPERM in 5 of 5 runs each, with no handshake to the listener. `lsm-file` refuses the write but, like `kill-binwrite`, leaves the empty file the shell created when it opened it.
 
-Enforcement (Tetragon, 5 runs per case): see `results/summary/summary.md`. In short, `Override` stopped every operation it targeted; `Sigkill` stopped every process, but the TCP handshake to the listener still completed (10 of 10) and `kill-binwrite` left an empty file; `override-openat` blocked nothing because musl calls `open()`.
+Enforcement (Tetragon, 5 runs per case): see `results/summary/summary.md`. In short, `Override` stopped every operation it targeted; `Sigkill` stopped every process, but the TCP handshake to the on-node listener still completed (20 of 20, 10 per hook point) and `kill-binwrite` left an empty file; `override-openat` blocked nothing because musl calls `open()`.
 
 ## Which code produced which results
 
-Each `meta.json` carries `code_sha`, from `scripts/code-sha.sh` (LC_ALL=C sorted). The hash covers `scripts/`, `k8s/` and `victim/`, not `analysis/summarize.py` or `scripts/versions.env`; the analysis is in git history instead. After seeing it fire in every case window of the second session, we excluded our own `Shell spawned by an application` Falco rule from every case except `shell` (see `FALCO_SHELL_RULE`), and we tightened the delivery checks in `attack_worked` after an outside review; neither change altered a detection or delivery count.
+Each `meta.json` carries `code_sha`, from `scripts/code-sha.sh` (LC_ALL=C sorted). The hash covers `scripts/`, `k8s/` and `victim/`, not `analysis/summarize.py` or `scripts/versions.env`; the analysis is in git history instead. After seeing it fire in every HTTP-triggered case window of the second session, we excluded our own `Shell spawned by an application` Falco rule from every case except `shell` (see `FALCO_SHELL_RULE`), and we tightened the delivery checks in `attack_worked` after an outside review; neither change altered a detection or delivery count.
 
 Host checks (kernel config, active LSMs, the error-injection list) are in `results/environment.txt`.
 

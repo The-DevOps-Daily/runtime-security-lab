@@ -24,8 +24,9 @@ CASES = ["shell", "shadow", "binwrite", "outbound", "revshell", "miner", "kexec"
 SHELLS = {"/bin/sh", "/bin/ash", "/bin/bash", "/bin/dash", "/usr/bin/bash", "/bin/busybox"}
 BIN_DIRS = ("/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/", "/usr/local/bin/")
 WINDOW_AFTER_NS = 1_500_000_000
-# Every case starts with python -> sh (that is how the injection works), so
-# our custom "shell spawned by an application" rule fires in every window.
+# Every HTTP-triggered case starts with python -> sh (that is how the
+# injection works), so our custom "shell spawned by an application" rule
+# fires in all six of those windows.
 # It only counts as a detection for the shell case itself.
 FALCO_SHELL_RULE = "Shell spawned by an application in a container"
 
