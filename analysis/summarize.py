@@ -30,10 +30,12 @@ WINDOW_AFTER_NS = 1_500_000_000
 FALCO_SHELL_RULE = "Shell spawned by an application in a container"
 
 
-def jl(path):
+def jl(path, optional=False):
     p = Path(path)
     if not p.exists():
-        return []
+        if optional:
+            return []
+        sys.exit(f"missing input: {p}")
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
 
@@ -103,24 +105,25 @@ TETRAGON_PREDICATES = {
 
 
 def attack_worked(c, case, listener):
-    """Delivery check: did the attack do its thing (when nothing blocks it)?"""
+    """Delivery check: did the attack do exactly what it is meant to do?"""
     name = c["case"]
     if name == "shell":
-        return c.get("rc") == 0 and "uid=" in c.get("stdout", "")
+        return c.get("rc") == 0 and "uid=0(root)" in c.get("stdout", "")
     if name == "shadow":
-        return c.get("rc") == 0 and c.get("stdout_len", 0) > 0
+        return c.get("rc") == 0 and c.get("stdout", "").startswith("root:")
     if name == "binwrite":
-        return bool(c.get("after") and c["after"].get("exists") and c["after"].get("size", 0) > 0)
+        a = c.get("after") or {}
+        return c.get("rc") == 0 and a.get("exists") is True and a.get("head") == "pwned\n"
     if name == "outbound":
-        return c.get("stdout") == "301"
+        return c.get("rc") == 0 and c.get("stdout") == "301"
     if name == "kexec":
         # the TTY echoes what we type, so the marker shows up once even when
         # the shell is killed; a working shell adds its own echo and output
         txt = c.get("stdout", "")
-        return "command terminated" not in txt and ("uid=" in txt or txt.count("rtsec-kexec-ok") >= 2)
-    port = {"revshell": 4444, "miner": 3333}[name]
+        return "command terminated" not in txt and ("uid=0(root)" in txt or txt.count("rtsec-kexec-ok") >= 2)
+    port, marker = {"revshell": (4444, "rtsec-revshell-ok\n"), "miner": (3333, '"method":"login"')}[name]
     return any(l["port"] == port and c["t0_ns"] <= l["accept_ns"] <= c["t1_ns"] + WINDOW_AFTER_NS
-               and l["bytes"] > 0 for l in listener)
+               and marker in l["data"] for l in listener)
 
 
 def detect():
@@ -129,13 +132,15 @@ def detect():
         cfg = d.name
         cases = jl(d / "cases.jsonl")
         listener = jl(d / "listener.jsonl")
-        raw = jl(d / "alerts.jsonl")
+        raw = jl(d / "alerts.jsonl", optional=(cfg == "none"))
         norm = norm_falco if cfg.startswith("falco") else norm_tetra
         events = [e for e in (norm(r) for r in raw) if e and e["pod"] == "victim"]
         res = {}
         all_pipe = []
         for name in CASES:
             runs = [c for c in cases if c["case"] == name]
+            if len(runs) != 10:
+                sys.exit(f"{d}: expected 10 runs of {name}, found {len(runs)}")
             hits, e2e, pipe, labels, worked = 0, [], [], {}, 0
             for c in runs:
                 worked += attack_worked(c, name, listener)
@@ -178,12 +183,17 @@ def detect():
 
 def enforce(name="enforce"):
     d = R / name
+    if not (d / "meta.json").exists():
+        sys.exit(f"{d}: no meta.json (interrupted?)")
     cases = jl(d / "cases.jsonl")
     listener = jl(d / "listener.jsonl")
     events = [e for e in (norm_tetra(r) for r in jl(d / "events.jsonl")) if e and e["pod"] == "victim"]
     groups = {}
     for c in cases:
         groups.setdefault((c["policy"], c["case"]), []).append(c)
+    sizes = {len(r) for r in groups.values()}
+    if len(sizes) != 1:
+        sys.exit(f"{d}: uneven repetitions per policy and case: {sorted(sizes)}")
     out = []
     for (pol, name), runs in groups.items():
         row = {"policy": pol, "case": name, "runs": len(runs), "exit_codes": {}, "output_leaked": 0,

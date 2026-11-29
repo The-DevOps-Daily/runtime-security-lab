@@ -1,0 +1,49 @@
+Host checks on the droplet (rtsec-1), copied from the session output.
+2026-11-28, before any run:
+
+$ uname -r
+6.8.0-149-generic
+$ nproc
+4
+$ cat /sys/kernel/security/lsm
+lockdown,capability,landlock,yama,apparmor
+$ grep -E "CONFIG_BPF_KPROBE_OVERRIDE|CONFIG_BPF_LSM|CONFIG_FUNCTION_ERROR_INJECTION|CONFIG_DEBUG_INFO_BTF=" /boot/config-$(uname -r)
+CONFIG_BPF_LSM=y
+CONFIG_DEBUG_INFO_BTF=y
+CONFIG_BPF_KPROBE_OVERRIDE=y
+CONFIG_FUNCTION_ERROR_INJECTION=y
+$ lscpu | grep "Model name"
+Model name:                              Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+
+$ wc -l /sys/kernel/debug/error_injection/list
+1002 /sys/kernel/debug/error_injection/list
+$ grep -E "security_|bpf_lsm_file_permission|bpf_lsm_file_open|bpf_lsm_socket_connect|bpf_lsm_bprm_check|sys_openat|sys_connect|sys_execve|tcp_connect" /sys/kernel/debug/error_injection/list | head -20
+__ia32_compat_sys_openat	ERRNO
+__ia32_sys_openat2	ERRNO
+__x64_sys_openat2	ERRNO
+__ia32_sys_openat	ERRNO
+__x64_sys_openat	ERRNO
+__ia32_compat_sys_execveat	ERRNO
+__ia32_compat_sys_execve	ERRNO
+__ia32_sys_execveat	ERRNO
+__x64_sys_execveat	ERRNO
+__ia32_sys_execve	ERRNO
+__x64_sys_execve	ERRNO
+__ia32_sys_connect	ERRNO
+__x64_sys_connect	ERRNO
+$ grep -E "^__x64_sys_(open|creat|connect|execve)\b" /sys/kernel/debug/error_injection/list
+__x64_sys_creat	ERRNO
+__x64_sys_open	ERRNO
+__x64_sys_execve	ERRNO
+__x64_sys_connect	ERRNO
+
+2026-11-29, after scripts/70-enable-bpf-lsm.sh and the reboot:
+
+$ cat /sys/kernel/security/lsm
+lockdown,capability,landlock,yama,apparmor,bpf
+$ cat /proc/cmdline
+BOOT_IMAGE=/vmlinuz-6.8.0-149-generic root=UUID=59134bd0-a76f-4ea0-8e4a-770b2e1eafc2 ro lsm=lockdown,capability,landlock,yama,apparmor,bpf console=tty1 console=ttyS0 net.ifnames=0 biosdevname=0
+
+Release pages read on 2026-11-28 (newest non-prerelease on GitHub):
+falcosecurity/falco 0.45.2 (2026-10-29), cilium/tetragon v1.8.0 (2026-10-30),
+k3s-io/k3s v1.37.2+k3s1 (2026-11-03), helm v4.3.2, fortio v1.77.0.

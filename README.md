@@ -104,9 +104,11 @@ Overhead, median of 3 rounds, relative to no agent:
 | nginx max req/s (1 CPU) | -11.9% | -12.7% | -0.1% | -21.5% |
 | fork+exec per second | -12.5% | -12.3% | -27.6% | -30.4% |
 | 1-byte read+write pairs per second | -15.3% | -14.8% | -0.5% | -81.3% |
-| p99 at 2,000 req/s | +3 us | +3 us | 0 | +6 us |
+| mean request at 2,000 req/s (none: 0.396 ms) | 0.428 ms | 0.425 ms | 0.398 ms | 0.469 ms |
 
-Mean request time at 2,000 req/s: none 0.396 ms, falco 0.428, falco-all 0.425, tetragon-bare 0.398, tetragon 0.469. fortio's histogram buckets were 1 ms wide, so the summary also reports the share of requests over 1 ms rather than leaning on interpolated p99s.
+fortio's histogram buckets were 1 ms wide, so the summary reports the exact mean and the share of requests over 1 ms rather than interpolated sub-millisecond percentiles. Memory figures in the summary are MiB (RSS in kB / 1024), the median over rounds of each round's highest sample; RSS does not include kernel memory used by BPF maps.
+
+The exec and dd phases are short (2 to 3 s and 1.3 to 7.3 s), so treat those percentages as indicative, not precise. Falco's metrics snapshots are every 15 s, and the last one in each round falls in the max-load phase, so "zero drops" covers the sampled counters only.
 
 A second session (`overhead-extra/`, 2 rounds) isolates the file-access policy: with only the `tcp_connect` policy (`tetragon-net`), nginx max req/s and 1-byte I/O were within 1% of no agent; with both policies, -21% and -81% again.
 
@@ -116,7 +118,9 @@ Enforcement (Tetragon, 5 runs per case): see `results/summary/summary.md`. In sh
 
 ## Which code produced which results
 
-Each `meta.json` carries `code_sha`, from `scripts/code-sha.sh` (LC_ALL=C sorted).
+Each `meta.json` carries `code_sha`, from `scripts/code-sha.sh` (LC_ALL=C sorted). The hash covers `scripts/`, `k8s/` and `victim/`, not `analysis/summarize.py` or `scripts/versions.env`; the analysis is in git history instead. After seeing it fire in every case window of the second session, we excluded our own `Shell spawned by an application` Falco rule from every case except `shell` (see `FALCO_SHELL_RULE`), and we tightened the delivery checks in `attack_worked` after an outside review; neither change altered a detection or delivery count.
+
+Host checks (kernel config, active LSMs, the error-injection list) are in `results/environment.txt`.
 
 | results | code_sha | commit |
 | --- | --- | --- |
