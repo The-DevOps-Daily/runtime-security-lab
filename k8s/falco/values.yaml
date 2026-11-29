@@ -1,0 +1,23 @@
+# Falco 0.45.2 via chart 9.2.2. Everything not listed is the chart default:
+# modern eBPF driver, the stable ruleset (falco-rules:5), rule_matching: first.
+driver:
+  kind: modern_ebpf
+falco:
+  json_output: true
+  json_include_output_property: true
+  file_output:
+    enabled: true
+    keep_alive: false
+    filename: /var/run/falco-out/events.json
+metrics:
+  enabled: true
+  interval: 15s
+  outputRule: true
+  libbpfStatsEnabled: false
+mounts:
+  volumes:
+    - name: falco-out
+      hostPath: {path: /var/run/falco-out, type: DirectoryOrCreate}
+  volumeMounts:
+    - name: falco-out
+      mountPath: /var/run/falco-out

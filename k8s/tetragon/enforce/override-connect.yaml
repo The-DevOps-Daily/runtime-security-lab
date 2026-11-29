@@ -1,0 +1,23 @@
+# Make connect() fail with EPERM for shells and for anything run from /tmp.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: override-connect
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  kprobes:
+    - call: sys_connect
+      syscall: true
+      args:
+        - {index: 0, type: int}
+      selectors:
+        - matchBinaries:
+            - {operator: In, values: ["/bin/bash", "/bin/sh", "/bin/busybox"]}
+          matchActions:
+            - {action: Override, argError: -1}
+        - matchBinaries:
+            - {operator: Prefix, values: ["/tmp/", "/dev/shm/"]}
+          matchActions:
+            - {action: Override, argError: -1}

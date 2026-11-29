@@ -1,0 +1,30 @@
+# Make openat() fail with EPERM for /etc/shadow and for any write-mode open
+# in a binary directory. Override needs an error-injectable function, which
+# syscalls are. The path is the string the process passed, so it is matched
+# as written: a relative path or a symlink would not match.
+# This version hooks openat() only. See override-open.yaml for why that is not enough.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: override-openat
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  kprobes:
+    - call: sys_openat
+      syscall: true
+      args:
+        - {index: 0, type: int}
+        - {index: 1, type: string}
+        - {index: 2, type: int}
+      selectors:
+        - matchArgs:
+            - {index: 1, operator: Equal, values: ["/etc/shadow"]}
+          matchActions:
+            - {action: Override, argError: -1}
+        - matchArgs:
+            - {index: 1, operator: Prefix, values: ["/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/", "/usr/local/bin/"]}
+            - {index: 2, operator: Mask, values: ["67"]}   # O_WRONLY|O_RDWR|O_CREAT
+          matchActions:
+            - {action: Override, argError: -1}

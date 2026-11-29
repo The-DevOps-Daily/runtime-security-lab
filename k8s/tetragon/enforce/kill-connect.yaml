@@ -1,0 +1,20 @@
+# SIGKILL any process in the victim pod that opens a TCP connection to the
+# reverse-shell or pool ports.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: kill-connect
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  kprobes:
+    - call: tcp_connect
+      syscall: false
+      args:
+        - {index: 0, type: sock}
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: DPort, values: ["4444", "3333"]}
+          matchActions:
+            - action: Sigkill

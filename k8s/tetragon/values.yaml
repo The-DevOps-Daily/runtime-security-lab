@@ -1,0 +1,5 @@
+# Tetragon 1.8.0 via chart 1.8.0. Chart defaults except a bigger export file,
+# so the export never rotates during a run. The default export deny list
+# (host, kube-system, health checks) stays on.
+tetragon:
+  exportFileMaxSizeMB: 2000

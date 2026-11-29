@@ -1,0 +1,16 @@
+# Report TCP connections to anything outside loopback and private ranges.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: detect-outbound-connect
+spec:
+  kprobes:
+    - call: tcp_connect
+      syscall: false
+      args:
+        - {index: 0, type: sock}
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: NotDAddr
+              values: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]

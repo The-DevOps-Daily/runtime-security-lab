@@ -1,0 +1,19 @@
+# This pod never needs a shell: SIGKILL any shell that starts in it.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: kill-shells
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels: {app: victim}
+  kprobes:
+    - call: security_bprm_creds_for_exec
+      syscall: false
+      args:
+        - {index: 0, type: linux_binprm}
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: Equal, values: ["/bin/sh", "/bin/ash", "/bin/bash", "/bin/busybox"]}
+          matchActions:
+            - action: Sigkill

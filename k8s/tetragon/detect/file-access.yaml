@@ -1,0 +1,21 @@
+# Report reads of /etc/shadow and writes into binary directories.
+# security_file_permission runs on every read and write, so this hook is
+# the main per-syscall cost of the Tetragon setup. Filtering is in-kernel.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: detect-file-access
+spec:
+  kprobes:
+    - call: security_file_permission
+      syscall: false
+      args:
+        - {index: 0, type: file}
+        - {index: 1, type: int}   # mask: 2 = MAY_WRITE, 4 = MAY_READ
+      selectors:
+        - matchArgs:
+            - {index: 0, operator: Equal, values: ["/etc/shadow"]}
+            - {index: 1, operator: Equal, values: ["4"]}
+        - matchArgs:
+            - {index: 0, operator: Prefix, values: ["/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/", "/usr/local/bin/"]}
+            - {index: 1, operator: Equal, values: ["2"]}
