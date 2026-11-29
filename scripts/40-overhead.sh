@@ -2,6 +2,7 @@
 # Steady load with one tool installed. Records workload numbers and agent
 # CPU/memory per phase.
 #   40-overhead.sh <config> <round>
+#   OUT_GROUP=overhead-extra 40-overhead.sh ...   writes to results/overhead-extra/
 # Phases (nginx is capped at 1 CPU, the exec/dd pod at 1 CPU):
 #   idle    60 s nothing, to see the agent's own baseline
 #   fixed   fortio 2,000 req/s, 16 connections, 60 s: latency and host CPU
@@ -12,7 +13,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cfg=${1:?config}; round=${2:?round}
-out=results/overhead/$cfg/r$round
+out=results/${OUT_GROUP:-overhead}/$cfg/r$round
 rm -rf "$out"; mkdir -p "$out"
 W=$(kubectl -n lab get pod web -o jsonpath='{.status.podIP}')
 cg() { echo "/sys/fs/cgroup/kubepods.slice/kubepods-pod$(kubectl -n lab get pod "$1" -o jsonpath='{.metadata.uid}' | tr - _).slice"; }
@@ -52,7 +53,7 @@ case "$cfg" in
     jq -c 'select(.source != "internal") | {rule, pod: (.output_fields["k8s.pod.name"] // "host")}' "$f" | sort | uniq -c > "$out/alert-counts.txt" ;;
   tetragon*)
     curl -s localhost:2112/metrics | grep -E "^tetragon_(events_exported|missed|bpf_missed|ringbuf|observer|notify|msg_op_total|policy)" > "$out/tetragon-metrics.txt" || true
-    jq -c '{type: (keys - ["time","node_name","cluster_name","aggregation_info"])[0], pod: ((.process_exec // .process_exit // .process_kprobe).process.pod.name // "host")}' /var/log/tetragon/tetragon.log | sort | uniq -c > "$out/alert-counts.txt"
+    jq -c '{type: ([keys[] | select(startswith("process_"))][0] // "other"), pod: ((.process_exec // .process_exit // .process_kprobe).process.pod.name // "host")}' /var/log/tetragon/tetragon.log | sort | uniq -c > "$out/alert-counts.txt"
     wc -c < /var/log/tetragon/tetragon.log > "$out/export-bytes.txt" ;;
 esac
 

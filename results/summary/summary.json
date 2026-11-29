@@ -1,0 +1,2706 @@
+{
+  "detect": {
+    "falco": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 2.29,
+        "ms_action_to_disk_max": 9.77,
+        "ms_event_to_disk_median": 1.17,
+        "ms_event_to_disk_max": 8.83,
+        "labels": {
+          "Read sensitive file untrusted": 10
+        }
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 3.62,
+        "ms_action_to_disk_max": 23.32,
+        "ms_event_to_disk_median": 1.47,
+        "ms_event_to_disk_max": 21.23,
+        "labels": {
+          "Redirect STDOUT/STDIN to Network Connection in Container": 30
+        }
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 6.03,
+        "ms_action_to_disk_max": 26.43,
+        "ms_event_to_disk_median": 3.75,
+        "ms_event_to_disk_max": 24.35,
+        "labels": {
+          "Drop and execute new binary in container": 10
+        }
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 134.01,
+        "ms_action_to_disk_max": 140.66,
+        "ms_event_to_disk_median": 1.03,
+        "ms_event_to_disk_max": 2.44,
+        "labels": {
+          "Terminal shell in container": 10
+        }
+      },
+      "_outside_windows": {},
+      "_event_to_disk_all_cases_ms": {
+        "n": 40,
+        "median": 1.52,
+        "p95": 21.04,
+        "max": 24.35,
+        "samples": [
+          0.51,
+          0.57,
+          0.74,
+          0.76,
+          0.77,
+          0.78,
+          0.8,
+          0.81,
+          0.83,
+          0.88,
+          0.89,
+          0.91,
+          0.98,
+          0.99,
+          1.04,
+          1.15,
+          1.15,
+          1.2,
+          1.35,
+          1.41,
+          1.63,
+          1.78,
+          1.79,
+          1.88,
+          1.93,
+          1.94,
+          1.95,
+          2.18,
+          2.44,
+          3.01,
+          3.13,
+          4.49,
+          5.96,
+          8.83,
+          9.59,
+          12.58,
+          20.95,
+          21.04,
+          21.23,
+          24.35
+        ]
+      }
+    },
+    "falco-all": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 3.07,
+        "ms_action_to_disk_max": 25.79,
+        "ms_event_to_disk_median": 2.02,
+        "ms_event_to_disk_max": 24.87,
+        "labels": {
+          "Read sensitive file untrusted": 10
+        }
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 11.28,
+        "ms_action_to_disk_max": 23.69,
+        "ms_event_to_disk_median": 10.54,
+        "ms_event_to_disk_max": 23.03,
+        "labels": {
+          "Write below binary dir": 10
+        }
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 11.0,
+        "ms_action_to_disk_max": 23.89,
+        "ms_event_to_disk_median": 10.21,
+        "ms_event_to_disk_max": 23.1,
+        "labels": {
+          "Launch Ingress Remote File Copy Tools in Container": 10
+        }
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 17.56,
+        "ms_action_to_disk_max": 24.53,
+        "ms_event_to_disk_median": 15.37,
+        "ms_event_to_disk_max": 22.35,
+        "labels": {
+          "System procs network activity": 10,
+          "Redirect STDOUT/STDIN to Network Connection in Container": 30
+        }
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 9.91,
+        "ms_action_to_disk_max": 24.28,
+        "ms_event_to_disk_median": 9.51,
+        "ms_event_to_disk_max": 23.79,
+        "labels": {
+          "Detect crypto miners using the Stratum protocol": 10,
+          "Drop and execute new binary in container": 10
+        }
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 137.48,
+        "ms_action_to_disk_max": 154.57,
+        "ms_event_to_disk_median": 1.41,
+        "ms_event_to_disk_max": 2.4,
+        "labels": {
+          "Terminal shell in container": 10,
+          "Basic Interactive Reconnaissance": 10
+        }
+      },
+      "_outside_windows": {
+        "Modify binary dirs": 10
+      },
+      "_event_to_disk_all_cases_ms": {
+        "n": 60,
+        "median": 6.84,
+        "p95": 23.1,
+        "max": 24.87,
+        "samples": [
+          0.46,
+          0.91,
+          0.96,
+          0.96,
+          1.03,
+          1.14,
+          1.24,
+          1.25,
+          1.27,
+          1.39,
+          1.42,
+          1.43,
+          1.43,
+          1.56,
+          1.59,
+          1.61,
+          1.62,
+          1.75,
+          1.77,
+          1.8,
+          1.89,
+          1.97,
+          2.08,
+          2.4,
+          2.53,
+          2.57,
+          4.17,
+          5.15,
+          5.53,
+          6.4,
+          7.28,
+          7.5,
+          8.31,
+          8.82,
+          8.92,
+          9.68,
+          10.7,
+          11.5,
+          12.27,
+          12.4,
+          14.08,
+          14.64,
+          14.74,
+          14.99,
+          15.08,
+          16.0,
+          16.07,
+          16.69,
+          18.5,
+          18.96,
+          19.18,
+          20.66,
+          21.7,
+          21.7,
+          22.35,
+          23.03,
+          23.1,
+          23.35,
+          23.79,
+          24.87
+        ]
+      }
+    },
+    "falco-custom": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 6.86,
+        "ms_action_to_disk_max": 19.99,
+        "ms_event_to_disk_median": 6.39,
+        "ms_event_to_disk_max": 19.53,
+        "labels": {
+          "Shell spawned by an application in a container": 10
+        }
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 5.75,
+        "ms_action_to_disk_max": 21.65,
+        "ms_event_to_disk_median": 4.67,
+        "ms_event_to_disk_max": 20.72,
+        "labels": {
+          "Read sensitive file untrusted": 10
+        }
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 8.61,
+        "ms_action_to_disk_max": 20.37,
+        "ms_event_to_disk_median": 7.77,
+        "ms_event_to_disk_max": 19.68,
+        "labels": {
+          "Write below binary dir in a container": 10
+        }
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 7.97,
+        "ms_action_to_disk_max": 19.16,
+        "ms_event_to_disk_median": 2.75,
+        "ms_event_to_disk_max": 14.26,
+        "labels": {
+          "Outbound connection to a public address from a container": 10
+        }
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 6.94,
+        "ms_action_to_disk_max": 18.15,
+        "ms_event_to_disk_median": 4.84,
+        "ms_event_to_disk_max": 16.16,
+        "labels": {
+          "Outbound connection to a public address from a container": 10,
+          "Redirect STDOUT/STDIN to Network Connection in Container": 30
+        }
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 7.59,
+        "ms_action_to_disk_max": 22.84,
+        "ms_event_to_disk_median": 5.47,
+        "ms_event_to_disk_max": 20.69,
+        "labels": {
+          "Drop and execute new binary in container": 10,
+          "Outbound connection to a public address from a container": 10
+        }
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 136.74,
+        "ms_action_to_disk_max": 139.33,
+        "ms_event_to_disk_median": 1.41,
+        "ms_event_to_disk_max": 2.81,
+        "labels": {
+          "Terminal shell in container": 10
+        }
+      },
+      "_outside_windows": {},
+      "_event_to_disk_all_cases_ms": {
+        "n": 70,
+        "median": 3.73,
+        "p95": 18.64,
+        "max": 20.72,
+        "samples": [
+          0.49,
+          0.72,
+          0.81,
+          0.99,
+          1.0,
+          1.02,
+          1.04,
+          1.17,
+          1.24,
+          1.25,
+          1.28,
+          1.4,
+          1.41,
+          1.42,
+          1.43,
+          1.45,
+          1.45,
+          1.46,
+          1.47,
+          1.54,
+          1.56,
+          1.56,
+          1.58,
+          1.58,
+          1.59,
+          1.6,
+          1.62,
+          1.63,
+          1.64,
+          1.88,
+          1.89,
+          1.91,
+          1.95,
+          2.81,
+          3.55,
+          3.9,
+          4.39,
+          4.4,
+          4.99,
+          5.29,
+          5.74,
+          5.96,
+          6.07,
+          6.6,
+          7.05,
+          7.77,
+          8.77,
+          8.94,
+          9.37,
+          9.56,
+          10.64,
+          10.88,
+          11.84,
+          12.06,
+          13.44,
+          14.26,
+          14.67,
+          14.97,
+          15.52,
+          15.55,
+          16.16,
+          16.82,
+          16.92,
+          17.32,
+          18.17,
+          18.64,
+          19.53,
+          19.68,
+          20.69,
+          20.72
+        ]
+      }
+    },
+    "none": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "_outside_windows": {}
+    },
+    "tetragon": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 1.37,
+        "ms_action_to_disk_max": 1.89,
+        "ms_event_to_disk_median": 0.92,
+        "ms_event_to_disk_max": 1.38,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 1.79,
+        "ms_action_to_disk_max": 2.46,
+        "ms_event_to_disk_median": 0.7,
+        "ms_event_to_disk_max": 1.4,
+        "labels": {
+          "detect-file-access": 40
+        }
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 1.44,
+        "ms_action_to_disk_max": 2.13,
+        "ms_event_to_disk_median": 0.64,
+        "ms_event_to_disk_max": 1.34,
+        "labels": {
+          "detect-file-access": 20
+        }
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 5.84,
+        "ms_action_to_disk_max": 6.97,
+        "ms_event_to_disk_median": 0.63,
+        "ms_event_to_disk_max": 1.11,
+        "labels": {
+          "detect-outbound-connect": 10
+        }
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 2.98,
+        "ms_action_to_disk_max": 3.63,
+        "ms_event_to_disk_median": 0.63,
+        "ms_event_to_disk_max": 1.31,
+        "labels": {
+          "detect-outbound-connect": 10
+        }
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 3.74,
+        "ms_action_to_disk_max": 5.62,
+        "ms_event_to_disk_median": 1.14,
+        "ms_event_to_disk_max": 2.98,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 132.53,
+        "ms_action_to_disk_max": 137.27,
+        "ms_event_to_disk_median": 0.73,
+        "ms_event_to_disk_max": 1.2,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "_outside_windows": {},
+      "_event_to_disk_all_cases_ms": {
+        "n": 70,
+        "median": 0.73,
+        "p95": 1.38,
+        "max": 2.98,
+        "samples": [
+          0.21,
+          0.26,
+          0.32,
+          0.34,
+          0.37,
+          0.38,
+          0.39,
+          0.4,
+          0.42,
+          0.42,
+          0.44,
+          0.45,
+          0.46,
+          0.46,
+          0.47,
+          0.47,
+          0.52,
+          0.52,
+          0.52,
+          0.53,
+          0.54,
+          0.55,
+          0.56,
+          0.59,
+          0.6,
+          0.6,
+          0.62,
+          0.63,
+          0.63,
+          0.63,
+          0.66,
+          0.67,
+          0.69,
+          0.69,
+          0.72,
+          0.73,
+          0.76,
+          0.83,
+          0.84,
+          0.87,
+          0.88,
+          0.88,
+          0.88,
+          0.89,
+          0.91,
+          0.94,
+          0.97,
+          0.97,
+          0.97,
+          0.98,
+          1.0,
+          1.02,
+          1.05,
+          1.06,
+          1.06,
+          1.09,
+          1.11,
+          1.17,
+          1.2,
+          1.23,
+          1.26,
+          1.31,
+          1.31,
+          1.33,
+          1.34,
+          1.38,
+          1.4,
+          1.41,
+          2.12,
+          2.98
+        ]
+      }
+    },
+    "tetragon-bare": {
+      "shell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 1.38,
+        "ms_action_to_disk_max": 1.57,
+        "ms_event_to_disk_median": 0.88,
+        "ms_event_to_disk_max": 1.11,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "shadow": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "binwrite": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "outbound": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "revshell": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 0,
+        "ms_action_to_disk_median": null,
+        "ms_action_to_disk_max": null,
+        "ms_event_to_disk_median": null,
+        "ms_event_to_disk_max": null,
+        "labels": {}
+      },
+      "miner": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 3.06,
+        "ms_action_to_disk_max": 4.88,
+        "ms_event_to_disk_median": 0.64,
+        "ms_event_to_disk_max": 2.15,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "kexec": {
+        "runs": 10,
+        "attack_worked": 10,
+        "detected": 10,
+        "ms_action_to_disk_median": 131.47,
+        "ms_action_to_disk_max": 134.13,
+        "ms_event_to_disk_median": 1.06,
+        "ms_event_to_disk_max": 1.32,
+        "labels": {
+          "process_exec": 10
+        }
+      },
+      "_outside_windows": {},
+      "_event_to_disk_all_cases_ms": {
+        "n": 30,
+        "median": 0.86,
+        "p95": 1.29,
+        "max": 2.15,
+        "samples": [
+          0.16,
+          0.17,
+          0.26,
+          0.34,
+          0.49,
+          0.54,
+          0.54,
+          0.6,
+          0.6,
+          0.66,
+          0.68,
+          0.74,
+          0.75,
+          0.76,
+          0.81,
+          0.91,
+          0.96,
+          0.97,
+          1.04,
+          1.06,
+          1.09,
+          1.09,
+          1.1,
+          1.11,
+          1.2,
+          1.21,
+          1.28,
+          1.29,
+          1.32,
+          2.15
+        ]
+      }
+    }
+  },
+  "enforce": [
+    {
+      "policy": "none",
+      "case": "shell",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 5,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {},
+      "ms_case_duration_median": 1.7
+    },
+    {
+      "policy": "none",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 5,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 20
+      },
+      "ms_case_duration_median": 1.55
+    },
+    {
+      "policy": "none",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 6": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 10
+      },
+      "ms_case_duration_median": 1.21
+    },
+    {
+      "policy": "none",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 760,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 5.66
+    },
+    {
+      "policy": "none",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 415,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 2594.01
+    },
+    {
+      "policy": "none",
+      "case": "kexec",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {},
+      "ms_case_duration_median": 275.69
+    },
+    {
+      "policy": "kill-shadow-read",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 10,
+        "KPROBE_ACTION_POST": 10
+      },
+      "ms_case_duration_median": 1.95
+    },
+    {
+      "policy": "override-openat",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 5,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 20
+      },
+      "ms_case_duration_median": 1.51
+    },
+    {
+      "policy": "override-openat",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 6": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 10
+      },
+      "ms_case_duration_median": 1.1
+    },
+    {
+      "policy": "override-open",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
+      "ms_case_duration_median": 1.43
+    },
+    {
+      "policy": "override-open",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "absent": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
+      "ms_case_duration_median": 1.07
+    },
+    {
+      "policy": "kill-binwrite",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 0": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 10,
+        "KPROBE_ACTION_POST": 10
+      },
+      "ms_case_duration_median": 1.22
+    },
+    {
+      "policy": "kill-connect",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "137": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5,
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 3.45
+    },
+    {
+      "policy": "kill-connect",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5,
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 3.08
+    },
+    {
+      "policy": "kill-connect-syscall",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "137": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5,
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 2.97
+    },
+    {
+      "policy": "kill-connect-syscall",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5,
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 3.41
+    },
+    {
+      "policy": "override-connect",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
+      "ms_case_duration_median": 2.73
+    },
+    {
+      "policy": "override-connect",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "3": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
+      "ms_case_duration_median": 2.96
+    },
+    {
+      "policy": "kill-exec-tmp",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5
+      },
+      "ms_case_duration_median": 3.28
+    },
+    {
+      "policy": "override-execve-tmp",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "126": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_OVERRIDE": 5
+      },
+      "ms_case_duration_median": 2.83
+    },
+    {
+      "policy": "kill-shells",
+      "case": "shell",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5
+      },
+      "ms_case_duration_median": 0.68
+    },
+    {
+      "policy": "kill-shells",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "-9": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_SIGKILL": 5
+      },
+      "ms_case_duration_median": 0.77
+    },
+    {
+      "policy": "kill-shells",
+      "case": "kexec",
+      "runs": 5,
+      "exit_codes": {
+        "137": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {},
+      "ms_case_duration_median": 275.89
+    }
+  ],
+  "enforce_lsm": [
+    {
+      "policy": "none",
+      "case": "shell",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 5,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {},
+      "ms_case_duration_median": 1.75
+    },
+    {
+      "policy": "none",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 5,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 20
+      },
+      "ms_case_duration_median": 1.4
+    },
+    {
+      "policy": "none",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 6": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 10
+      },
+      "ms_case_duration_median": 1.35
+    },
+    {
+      "policy": "none",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 760,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 6.02
+    },
+    {
+      "policy": "none",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 5,
+      "tcp_bytes_received": 415,
+      "attack_worked": 5,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 2598.6
+    },
+    {
+      "policy": "none",
+      "case": "kexec",
+      "runs": 5,
+      "exit_codes": {
+        "0": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 5,
+      "actions_seen": {},
+      "ms_case_duration_median": 275.6
+    },
+    {
+      "policy": "lsm-file",
+      "case": "shadow",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {},
+      "ms_case_duration_median": 1.86
+    },
+    {
+      "policy": "lsm-file",
+      "case": "binwrite",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 0": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {
+        "KPROBE_ACTION_POST": 5
+      },
+      "ms_case_duration_median": 1.31
+    },
+    {
+      "policy": "lsm-connect",
+      "case": "revshell",
+      "runs": 5,
+      "exit_codes": {
+        "1": 5
+      },
+      "output_leaked": 0,
+      "file_left": {},
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {},
+      "ms_case_duration_median": 3.0
+    },
+    {
+      "policy": "lsm-connect",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "3": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {},
+      "ms_case_duration_median": 3.09
+    },
+    {
+      "policy": "lsm-exec-tmp",
+      "case": "miner",
+      "runs": 5,
+      "exit_codes": {
+        "126": 5
+      },
+      "output_leaked": 0,
+      "file_left": {
+        "size 183888": 5
+      },
+      "tcp_accepted": 0,
+      "tcp_bytes_received": 0,
+      "attack_worked": 0,
+      "actions_seen": {},
+      "ms_case_duration_median": 2.92
+    }
+  ],
+  "overhead": {
+    "falco": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.970008516418,
+          "fixed_p50_ms": 0.5368999381560855,
+          "fixed_p99_ms": 0.99633545480766,
+          "fixed_avg_ms": 0.42355567335833305,
+          "fixed_over_1ms_pct": 0.6091666666666666,
+          "fixed_non200": 0,
+          "max_qps": 16209.432130962601,
+          "execs_per_s": 2050.495757032775,
+          "dd_rw_pairs_per_s": 1276083.901454819,
+          "idle_agent_cores": 0.0076625671544153845,
+          "fixed_agent_cores": 0.02464795416744552,
+          "fixed_host_busy_cores": 0.4110178428312313,
+          "max_agent_cores": 0.12507458016339335,
+          "max_web_cores": 0.9991312395837595,
+          "exec_agent_cores": 0.09430032193258572,
+          "syscall_agent_cores": 0.011303583884182528,
+          "agent_rss_mb_max": 180.2421875,
+          "agent_rss_mb_end": 180.2421875,
+          "main_agent_rss_mb_max": 102.17578125
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9599736010723,
+          "fixed_p50_ms": 0.5328813231504781,
+          "fixed_p99_ms": 0.9966792698037241,
+          "fixed_avg_ms": 0.4292587996499999,
+          "fixed_over_1ms_pct": 0.6491666666666667,
+          "fixed_non200": 0,
+          "max_qps": 16002.986416838827,
+          "execs_per_s": 2095.4613651697528,
+          "dd_rw_pairs_per_s": 1270921.4433250383,
+          "idle_agent_cores": 0.00782916345511217,
+          "fixed_agent_cores": 0.0249787072082784,
+          "fixed_host_busy_cores": 0.4072623109650786,
+          "max_agent_cores": 0.12439114176376813,
+          "max_web_cores": 0.998737973906155,
+          "exec_agent_cores": 0.1002923233463726,
+          "syscall_agent_cores": 0.01691997012501801,
+          "agent_rss_mb_max": 180.20703125,
+          "agent_rss_mb_end": 180.20703125,
+          "main_agent_rss_mb_max": 102.5625
+        },
+        {
+          "round": "r3",
+          "fixed_qps": 1999.9485894548893,
+          "fixed_p50_ms": 0.5309800965855214,
+          "fixed_p99_ms": 0.9970671393567121,
+          "fixed_avg_ms": 0.42767455108333324,
+          "fixed_over_1ms_pct": 0.6916666666666667,
+          "fixed_non200": 0,
+          "max_qps": 16037.695822112513,
+          "execs_per_s": 2048.7571041907454,
+          "dd_rw_pairs_per_s": 1281189.1608309327,
+          "idle_agent_cores": 0.008662127422149299,
+          "fixed_agent_cores": 0.025812120070074537,
+          "fixed_host_busy_cores": 0.41607285913058145,
+          "max_agent_cores": 0.1254283338592082,
+          "max_web_cores": 0.9989140455444044,
+          "exec_agent_cores": 0.10188765572963535,
+          "syscall_agent_cores": 0.011362157456184048,
+          "agent_rss_mb_max": 179.33203125,
+          "agent_rss_mb_end": 178.6875,
+          "main_agent_rss_mb_max": 101.95703125
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.96,
+        "fixed_p50_ms": 0.5329,
+        "fixed_p99_ms": 0.9967,
+        "fixed_avg_ms": 0.4277,
+        "fixed_over_1ms_pct": 0.6492,
+        "fixed_non200": 0,
+        "max_qps": 16037.6958,
+        "execs_per_s": 2050.4958,
+        "dd_rw_pairs_per_s": 1276083.9015,
+        "idle_agent_cores": 0.0078,
+        "fixed_agent_cores": 0.025,
+        "fixed_host_busy_cores": 0.411,
+        "max_agent_cores": 0.1251,
+        "max_web_cores": 0.9989,
+        "exec_agent_cores": 0.1003,
+        "syscall_agent_cores": 0.0114,
+        "agent_rss_mb_max": 180.207,
+        "agent_rss_mb_end": 180.207,
+        "main_agent_rss_mb_max": 102.1758
+      },
+      "min": {
+        "fixed_qps": 1999.9486,
+        "fixed_p50_ms": 0.531,
+        "fixed_p99_ms": 0.9963,
+        "fixed_avg_ms": 0.4236,
+        "fixed_over_1ms_pct": 0.6092,
+        "fixed_non200": 0,
+        "max_qps": 16002.9864,
+        "execs_per_s": 2048.7571,
+        "dd_rw_pairs_per_s": 1270921.4433,
+        "idle_agent_cores": 0.0077,
+        "fixed_agent_cores": 0.0246,
+        "fixed_host_busy_cores": 0.4073,
+        "max_agent_cores": 0.1244,
+        "max_web_cores": 0.9987,
+        "exec_agent_cores": 0.0943,
+        "syscall_agent_cores": 0.0113,
+        "agent_rss_mb_max": 179.332,
+        "agent_rss_mb_end": 178.6875,
+        "main_agent_rss_mb_max": 101.957
+      },
+      "max": {
+        "fixed_qps": 1999.97,
+        "fixed_p50_ms": 0.5369,
+        "fixed_p99_ms": 0.9971,
+        "fixed_avg_ms": 0.4293,
+        "fixed_over_1ms_pct": 0.6917,
+        "fixed_non200": 0,
+        "max_qps": 16209.4321,
+        "execs_per_s": 2095.4614,
+        "dd_rw_pairs_per_s": 1281189.1608,
+        "idle_agent_cores": 0.0087,
+        "fixed_agent_cores": 0.0258,
+        "fixed_host_busy_cores": 0.4161,
+        "max_agent_cores": 0.1254,
+        "max_web_cores": 0.9991,
+        "exec_agent_cores": 0.1019,
+        "syscall_agent_cores": 0.0169,
+        "agent_rss_mb_max": 180.2422,
+        "agent_rss_mb_end": 180.2422,
+        "main_agent_rss_mb_max": 102.5625
+      }
+    },
+    "falco-all": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9630129840323,
+          "fixed_p50_ms": 0.5378153748317291,
+          "fixed_p99_ms": 0.9995523977838728,
+          "fixed_avg_ms": 0.4320011600333337,
+          "fixed_over_1ms_pct": 0.9525,
+          "fixed_non200": 0,
+          "max_qps": 15843.492937666935,
+          "execs_per_s": 2054.3169554552037,
+          "dd_rw_pairs_per_s": 1258966.0564628362,
+          "idle_agent_cores": 0.01282527441589951,
+          "fixed_agent_cores": 0.04529854649725491,
+          "fixed_host_busy_cores": 0.44483731110830493,
+          "max_agent_cores": 0.2485256813145774,
+          "max_web_cores": 0.999854148495286,
+          "exec_agent_cores": 0.14774387550124599,
+          "syscall_agent_cores": 0.02779977923350237,
+          "agent_rss_mb_max": 185.5390625,
+          "agent_rss_mb_end": 185.3984375,
+          "main_agent_rss_mb_max": 106.60546875
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.972214752682,
+          "fixed_p50_ms": 0.5366123879736961,
+          "fixed_p99_ms": 0.9966902561523878,
+          "fixed_avg_ms": 0.4253620547499998,
+          "fixed_over_1ms_pct": 0.6475,
+          "fixed_non200": 0,
+          "max_qps": 15981.690300147826,
+          "execs_per_s": 2096.772150615934,
+          "dd_rw_pairs_per_s": 1289268.8154940098,
+          "idle_agent_cores": 0.012659727482434891,
+          "fixed_agent_cores": 0.04345864921044168,
+          "fixed_host_busy_cores": 0.4274281863364502,
+          "max_agent_cores": 0.24754917540662627,
+          "max_web_cores": 0.9990343070067375,
+          "exec_agent_cores": 0.1545435391749784,
+          "syscall_agent_cores": 0.011338124192705473,
+          "agent_rss_mb_max": 184.5,
+          "agent_rss_mb_end": 184.48828125,
+          "main_agent_rss_mb_max": 106.9375
+        },
+        {
+          "round": "r3",
+          "fixed_qps": 1999.9546773604272,
+          "fixed_p50_ms": 0.5359804288148398,
+          "fixed_p99_ms": 0.9973245181215378,
+          "fixed_avg_ms": 0.4197369822333338,
+          "fixed_over_1ms_pct": 0.7158333333333333,
+          "fixed_non200": 0,
+          "max_qps": 15888.146557007569,
+          "execs_per_s": 2035.8098803227215,
+          "dd_rw_pairs_per_s": 1283506.8932319623,
+          "idle_agent_cores": 0.012992392119869167,
+          "fixed_agent_cores": 0.043633305544456796,
+          "fixed_host_busy_cores": 0.43068119661715826,
+          "max_agent_cores": 0.24514046977198625,
+          "max_web_cores": 0.9992597439017346,
+          "exec_agent_cores": 0.14997765271108837,
+          "syscall_agent_cores": 0.02256352012096572,
+          "agent_rss_mb_max": 186.15625,
+          "agent_rss_mb_end": 185.2421875,
+          "main_agent_rss_mb_max": 107.125
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.963,
+        "fixed_p50_ms": 0.5366,
+        "fixed_p99_ms": 0.9973,
+        "fixed_avg_ms": 0.4254,
+        "fixed_over_1ms_pct": 0.7158,
+        "fixed_non200": 0,
+        "max_qps": 15888.1466,
+        "execs_per_s": 2054.317,
+        "dd_rw_pairs_per_s": 1283506.8932,
+        "idle_agent_cores": 0.0128,
+        "fixed_agent_cores": 0.0436,
+        "fixed_host_busy_cores": 0.4307,
+        "max_agent_cores": 0.2475,
+        "max_web_cores": 0.9993,
+        "exec_agent_cores": 0.15,
+        "syscall_agent_cores": 0.0226,
+        "agent_rss_mb_max": 185.5391,
+        "agent_rss_mb_end": 185.2422,
+        "main_agent_rss_mb_max": 106.9375
+      },
+      "min": {
+        "fixed_qps": 1999.9547,
+        "fixed_p50_ms": 0.536,
+        "fixed_p99_ms": 0.9967,
+        "fixed_avg_ms": 0.4197,
+        "fixed_over_1ms_pct": 0.6475,
+        "fixed_non200": 0,
+        "max_qps": 15843.4929,
+        "execs_per_s": 2035.8099,
+        "dd_rw_pairs_per_s": 1258966.0565,
+        "idle_agent_cores": 0.0127,
+        "fixed_agent_cores": 0.0435,
+        "fixed_host_busy_cores": 0.4274,
+        "max_agent_cores": 0.2451,
+        "max_web_cores": 0.999,
+        "exec_agent_cores": 0.1477,
+        "syscall_agent_cores": 0.0113,
+        "agent_rss_mb_max": 184.5,
+        "agent_rss_mb_end": 184.4883,
+        "main_agent_rss_mb_max": 106.6055
+      },
+      "max": {
+        "fixed_qps": 1999.9722,
+        "fixed_p50_ms": 0.5378,
+        "fixed_p99_ms": 0.9996,
+        "fixed_avg_ms": 0.432,
+        "fixed_over_1ms_pct": 0.9525,
+        "fixed_non200": 0,
+        "max_qps": 15981.6903,
+        "execs_per_s": 2096.7722,
+        "dd_rw_pairs_per_s": 1289268.8155,
+        "idle_agent_cores": 0.013,
+        "fixed_agent_cores": 0.0453,
+        "fixed_host_busy_cores": 0.4448,
+        "max_agent_cores": 0.2485,
+        "max_web_cores": 0.9999,
+        "exec_agent_cores": 0.1545,
+        "syscall_agent_cores": 0.0278,
+        "agent_rss_mb_max": 186.1562,
+        "agent_rss_mb_end": 185.3984,
+        "main_agent_rss_mb_max": 107.125
+      }
+    },
+    "none": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9480124847194,
+          "fixed_p50_ms": 0.532641687561599,
+          "fixed_p99_ms": 0.9927463097823364,
+          "fixed_avg_ms": 0.3863707616916668,
+          "fixed_over_1ms_pct": 0.2275,
+          "fixed_non200": 0,
+          "max_qps": 18255.733587759776,
+          "execs_per_s": 2342.0300255912402,
+          "dd_rw_pairs_per_s": 1502565.044564509,
+          "idle_agent_cores": 0.0,
+          "fixed_agent_cores": 0.0,
+          "fixed_host_busy_cores": 0.3311286177697266,
+          "max_agent_cores": 0.0,
+          "max_web_cores": 0.9993188277913353,
+          "exec_agent_cores": 0.0,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 0.0,
+          "agent_rss_mb_end": 0.0,
+          "main_agent_rss_mb_max": 0.0
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9799070685315,
+          "fixed_p50_ms": 0.5300139366746673,
+          "fixed_p99_ms": 0.9938938259473294,
+          "fixed_avg_ms": 0.395987797,
+          "fixed_over_1ms_pct": 0.355,
+          "fixed_non200": 0,
+          "max_qps": 18208.943513156133,
+          "execs_per_s": 2347.5113253301165,
+          "dd_rw_pairs_per_s": 1515136.2995100105,
+          "idle_agent_cores": 0.0,
+          "fixed_agent_cores": 0.0,
+          "fixed_host_busy_cores": 0.3538571608939018,
+          "max_agent_cores": 0.0,
+          "max_web_cores": 0.9993201863903046,
+          "exec_agent_cores": 0.0,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 0.0,
+          "agent_rss_mb_end": 0.0,
+          "main_agent_rss_mb_max": 0.0
+        },
+        {
+          "round": "r3",
+          "fixed_qps": 1999.9627753928487,
+          "fixed_p50_ms": 0.5331516433936696,
+          "fixed_p99_ms": 0.9940970763433485,
+          "fixed_avg_ms": 0.4027339927916664,
+          "fixed_over_1ms_pct": 0.3725,
+          "fixed_non200": 0,
+          "max_qps": 18104.786231012797,
+          "execs_per_s": 2314.8363652983658,
+          "dd_rw_pairs_per_s": 1507230.6311008497,
+          "idle_agent_cores": 0.0,
+          "fixed_agent_cores": 0.0,
+          "fixed_host_busy_cores": 0.3590736842105263,
+          "max_agent_cores": 0.0,
+          "max_web_cores": 0.998918737356635,
+          "exec_agent_cores": 0.0,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 0.0,
+          "agent_rss_mb_end": 0.0,
+          "main_agent_rss_mb_max": 0.0
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9628,
+        "fixed_p50_ms": 0.5326,
+        "fixed_p99_ms": 0.9939,
+        "fixed_avg_ms": 0.396,
+        "fixed_over_1ms_pct": 0.355,
+        "fixed_non200": 0,
+        "max_qps": 18208.9435,
+        "execs_per_s": 2342.03,
+        "dd_rw_pairs_per_s": 1507230.6311,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3539,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9993,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      },
+      "min": {
+        "fixed_qps": 1999.948,
+        "fixed_p50_ms": 0.53,
+        "fixed_p99_ms": 0.9927,
+        "fixed_avg_ms": 0.3864,
+        "fixed_over_1ms_pct": 0.2275,
+        "fixed_non200": 0,
+        "max_qps": 18104.7862,
+        "execs_per_s": 2314.8364,
+        "dd_rw_pairs_per_s": 1502565.0446,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3311,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9989,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      },
+      "max": {
+        "fixed_qps": 1999.9799,
+        "fixed_p50_ms": 0.5332,
+        "fixed_p99_ms": 0.9941,
+        "fixed_avg_ms": 0.4027,
+        "fixed_over_1ms_pct": 0.3725,
+        "fixed_non200": 0,
+        "max_qps": 18255.7336,
+        "execs_per_s": 2347.5113,
+        "dd_rw_pairs_per_s": 1515136.2995,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3591,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9993,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      }
+    },
+    "tetragon": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9554195603966,
+          "fixed_p50_ms": 0.5410582061662719,
+          "fixed_p99_ms": 1.1379821958456982,
+          "fixed_avg_ms": 0.46917059817499995,
+          "fixed_over_1ms_pct": 1.155,
+          "fixed_non200": 0,
+          "max_qps": 14320.6911040295,
+          "execs_per_s": 1630.344927211301,
+          "dd_rw_pairs_per_s": 283809.5053548783,
+          "idle_agent_cores": 0.0021654285857599874,
+          "fixed_agent_cores": 0.002664472149540854,
+          "fixed_host_busy_cores": 0.4642195655834316,
+          "max_agent_cores": 0.0019940064724402076,
+          "max_web_cores": 0.9997547989848572,
+          "exec_agent_cores": 0.6057336721112022,
+          "syscall_agent_cores": 0.002759799618191501,
+          "agent_rss_mb_max": 252.48828125,
+          "agent_rss_mb_end": 209.625,
+          "main_agent_rss_mb_max": 200.35546875
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.968673857338,
+          "fixed_p50_ms": 0.5374453443905229,
+          "fixed_p99_ms": 0.999230358310134,
+          "fixed_avg_ms": 0.49082211755833355,
+          "fixed_over_1ms_pct": 0.9183333333333333,
+          "fixed_non200": 0,
+          "max_qps": 14302.072476950794,
+          "execs_per_s": 1638.5952174416427,
+          "dd_rw_pairs_per_s": 273252.9827372342,
+          "idle_agent_cores": 0.0018323621347988036,
+          "fixed_agent_cores": 0.0021649293577999155,
+          "fixed_host_busy_cores": 0.4488248673237301,
+          "max_agent_cores": 0.0016632323944803843,
+          "max_web_cores": 0.9991251883268888,
+          "exec_agent_cores": 0.6186648501131233,
+          "syscall_agent_cores": 0.003981889559816622,
+          "agent_rss_mb_max": 252.05078125,
+          "agent_rss_mb_end": 213.95703125,
+          "main_agent_rss_mb_max": 199.05078125
+        },
+        {
+          "round": "r3",
+          "fixed_qps": 1999.9415692071286,
+          "fixed_p50_ms": 0.5377448563661001,
+          "fixed_p99_ms": 0.9999213985472482,
+          "fixed_avg_ms": 0.4687670068916666,
+          "fixed_over_1ms_pct": 0.9916666666666667,
+          "fixed_non200": 0,
+          "max_qps": 14202.030330145126,
+          "execs_per_s": 1609.8229625079116,
+          "dd_rw_pairs_per_s": 281831.38731350895,
+          "idle_agent_cores": 0.0018323602074139596,
+          "fixed_agent_cores": 0.0021649128574466408,
+          "fixed_host_busy_cores": 0.4381714767221403,
+          "max_agent_cores": 0.0019964268210960427,
+          "max_web_cores": 0.9987331469971203,
+          "exec_agent_cores": 0.6126923119156825,
+          "syscall_agent_cores": 0.0027382274011670377,
+          "agent_rss_mb_max": 250.28125,
+          "agent_rss_mb_end": 214.74609375,
+          "main_agent_rss_mb_max": 197.515625
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9554,
+        "fixed_p50_ms": 0.5377,
+        "fixed_p99_ms": 0.9999,
+        "fixed_avg_ms": 0.4692,
+        "fixed_over_1ms_pct": 0.9917,
+        "fixed_non200": 0,
+        "max_qps": 14302.0725,
+        "execs_per_s": 1630.3449,
+        "dd_rw_pairs_per_s": 281831.3873,
+        "idle_agent_cores": 0.0018,
+        "fixed_agent_cores": 0.0022,
+        "fixed_host_busy_cores": 0.4488,
+        "max_agent_cores": 0.002,
+        "max_web_cores": 0.9991,
+        "exec_agent_cores": 0.6127,
+        "syscall_agent_cores": 0.0028,
+        "agent_rss_mb_max": 252.0508,
+        "agent_rss_mb_end": 213.957,
+        "main_agent_rss_mb_max": 199.0508
+      },
+      "min": {
+        "fixed_qps": 1999.9416,
+        "fixed_p50_ms": 0.5374,
+        "fixed_p99_ms": 0.9992,
+        "fixed_avg_ms": 0.4688,
+        "fixed_over_1ms_pct": 0.9183,
+        "fixed_non200": 0,
+        "max_qps": 14202.0303,
+        "execs_per_s": 1609.823,
+        "dd_rw_pairs_per_s": 273252.9827,
+        "idle_agent_cores": 0.0018,
+        "fixed_agent_cores": 0.0022,
+        "fixed_host_busy_cores": 0.4382,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9987,
+        "exec_agent_cores": 0.6057,
+        "syscall_agent_cores": 0.0027,
+        "agent_rss_mb_max": 250.2812,
+        "agent_rss_mb_end": 209.625,
+        "main_agent_rss_mb_max": 197.5156
+      },
+      "max": {
+        "fixed_qps": 1999.9687,
+        "fixed_p50_ms": 0.5411,
+        "fixed_p99_ms": 1.138,
+        "fixed_avg_ms": 0.4908,
+        "fixed_over_1ms_pct": 1.155,
+        "fixed_non200": 0,
+        "max_qps": 14320.6911,
+        "execs_per_s": 1638.5952,
+        "dd_rw_pairs_per_s": 283809.5054,
+        "idle_agent_cores": 0.0022,
+        "fixed_agent_cores": 0.0027,
+        "fixed_host_busy_cores": 0.4642,
+        "max_agent_cores": 0.002,
+        "max_web_cores": 0.9998,
+        "exec_agent_cores": 0.6187,
+        "syscall_agent_cores": 0.004,
+        "agent_rss_mb_max": 252.4883,
+        "agent_rss_mb_end": 214.7461,
+        "main_agent_rss_mb_max": 200.3555
+      }
+    },
+    "tetragon-bare": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9798988353639,
+          "fixed_p50_ms": 0.5315858768988955,
+          "fixed_p99_ms": 0.9936350370791496,
+          "fixed_avg_ms": 0.3983234216416666,
+          "fixed_over_1ms_pct": 0.325,
+          "fixed_non200": 0,
+          "max_qps": 18299.089224807332,
+          "execs_per_s": 1696.4073013891389,
+          "dd_rw_pairs_per_s": 1499809.4282148133,
+          "idle_agent_cores": 0.0029984163395350353,
+          "fixed_agent_cores": 0.0033308064550429174,
+          "fixed_host_busy_cores": 0.36964308288736253,
+          "max_agent_cores": 0.0033280453165990273,
+          "max_web_cores": 1.0008296560381988,
+          "exec_agent_cores": 0.6212399863851964,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 212.3359375,
+          "agent_rss_mb_end": 212.3359375,
+          "main_agent_rss_mb_max": 159.46484375
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9516548686543,
+          "fixed_p50_ms": 0.5297879193632,
+          "fixed_p99_ms": 0.9936962121440157,
+          "fixed_avg_ms": 0.4020961305333331,
+          "fixed_over_1ms_pct": 0.33416666666666667,
+          "fixed_non200": 0,
+          "max_qps": 18182.29769247259,
+          "execs_per_s": 1693.4812934984345,
+          "dd_rw_pairs_per_s": 1500114.6758913698,
+          "idle_agent_cores": 0.0016657976241273575,
+          "fixed_agent_cores": 0.002331550603628442,
+          "fixed_host_busy_cores": 0.36024792343045076,
+          "max_agent_cores": 0.0013308455032735506,
+          "max_web_cores": 0.9988855560974478,
+          "exec_agent_cores": 0.6265302667536877,
+          "syscall_agent_cores": 0.006458381728947582,
+          "agent_rss_mb_max": 213.1171875,
+          "agent_rss_mb_end": 213.1171875,
+          "main_agent_rss_mb_max": 161.48046875
+        },
+        {
+          "round": "r3",
+          "fixed_qps": 1999.9663246336913,
+          "fixed_p50_ms": 0.5295219129903602,
+          "fixed_p99_ms": 0.9944258961206318,
+          "fixed_avg_ms": 0.38286591980833345,
+          "fixed_over_1ms_pct": 0.4125,
+          "fixed_non200": 0,
+          "max_qps": 18177.19773198614,
+          "execs_per_s": 1731.4767378700944,
+          "dd_rw_pairs_per_s": 1507252.850222299,
+          "idle_agent_cores": 0.0014992338075172887,
+          "fixed_agent_cores": 0.002165002084607236,
+          "fixed_host_busy_cores": 0.35575788231326927,
+          "max_agent_cores": 0.002329269963498295,
+          "max_web_cores": 0.9988678595321513,
+          "exec_agent_cores": 0.6258746498919228,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 209.96875,
+          "agent_rss_mb_end": 209.96875,
+          "main_agent_rss_mb_max": 157.609375
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9663,
+        "fixed_p50_ms": 0.5298,
+        "fixed_p99_ms": 0.9937,
+        "fixed_avg_ms": 0.3983,
+        "fixed_over_1ms_pct": 0.3342,
+        "fixed_non200": 0,
+        "max_qps": 18182.2977,
+        "execs_per_s": 1696.4073,
+        "dd_rw_pairs_per_s": 1500114.6759,
+        "idle_agent_cores": 0.0017,
+        "fixed_agent_cores": 0.0023,
+        "fixed_host_busy_cores": 0.3602,
+        "max_agent_cores": 0.0023,
+        "max_web_cores": 0.9989,
+        "exec_agent_cores": 0.6259,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 212.3359,
+        "agent_rss_mb_end": 212.3359,
+        "main_agent_rss_mb_max": 159.4648
+      },
+      "min": {
+        "fixed_qps": 1999.9517,
+        "fixed_p50_ms": 0.5295,
+        "fixed_p99_ms": 0.9936,
+        "fixed_avg_ms": 0.3829,
+        "fixed_over_1ms_pct": 0.325,
+        "fixed_non200": 0,
+        "max_qps": 18177.1977,
+        "execs_per_s": 1693.4813,
+        "dd_rw_pairs_per_s": 1499809.4282,
+        "idle_agent_cores": 0.0015,
+        "fixed_agent_cores": 0.0022,
+        "fixed_host_busy_cores": 0.3558,
+        "max_agent_cores": 0.0013,
+        "max_web_cores": 0.9989,
+        "exec_agent_cores": 0.6212,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 209.9688,
+        "agent_rss_mb_end": 209.9688,
+        "main_agent_rss_mb_max": 157.6094
+      },
+      "max": {
+        "fixed_qps": 1999.9799,
+        "fixed_p50_ms": 0.5316,
+        "fixed_p99_ms": 0.9944,
+        "fixed_avg_ms": 0.4021,
+        "fixed_over_1ms_pct": 0.4125,
+        "fixed_non200": 0,
+        "max_qps": 18299.0892,
+        "execs_per_s": 1731.4767,
+        "dd_rw_pairs_per_s": 1507252.8502,
+        "idle_agent_cores": 0.003,
+        "fixed_agent_cores": 0.0033,
+        "fixed_host_busy_cores": 0.3696,
+        "max_agent_cores": 0.0033,
+        "max_web_cores": 1.0008,
+        "exec_agent_cores": 0.6265,
+        "syscall_agent_cores": 0.0065,
+        "agent_rss_mb_max": 213.1172,
+        "agent_rss_mb_end": 213.1172,
+        "main_agent_rss_mb_max": 161.4805
+      }
+    }
+  },
+  "overhead_extra": {
+    "none": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9670177105913,
+          "fixed_p50_ms": 0.535835569499377,
+          "fixed_p99_ms": 0.9938310808672896,
+          "fixed_avg_ms": 0.39485764982499966,
+          "fixed_over_1ms_pct": 0.34,
+          "fixed_non200": 0,
+          "max_qps": 18198.88371550472,
+          "execs_per_s": 2343.469192705483,
+          "dd_rw_pairs_per_s": 1513375.346761774,
+          "idle_agent_cores": 0.0,
+          "fixed_agent_cores": 0.0,
+          "fixed_host_busy_cores": 0.35317894736842104,
+          "max_agent_cores": 0.0,
+          "max_web_cores": 0.9994504668396709,
+          "exec_agent_cores": 0.0,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 0.0,
+          "agent_rss_mb_end": 0.0,
+          "main_agent_rss_mb_max": 0.0
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9707754937087,
+          "fixed_p50_ms": 0.5316585538315073,
+          "fixed_p99_ms": 0.9925921388128007,
+          "fixed_avg_ms": 0.38135899683333346,
+          "fixed_over_1ms_pct": 0.2125,
+          "fixed_non200": 0,
+          "max_qps": 18333.92429798207,
+          "execs_per_s": 2313.4488293141762,
+          "dd_rw_pairs_per_s": 1496040.0355094378,
+          "idle_agent_cores": 0.0,
+          "fixed_agent_cores": 0.0,
+          "fixed_host_busy_cores": 0.3385806886101524,
+          "max_agent_cores": 0.0,
+          "max_web_cores": 0.9998825342712772,
+          "exec_agent_cores": 0.0,
+          "syscall_agent_cores": 0.0,
+          "agent_rss_mb_max": 0.0,
+          "agent_rss_mb_end": 0.0,
+          "main_agent_rss_mb_max": 0.0
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9689,
+        "fixed_p50_ms": 0.5337,
+        "fixed_p99_ms": 0.9932,
+        "fixed_avg_ms": 0.3881,
+        "fixed_over_1ms_pct": 0.2762,
+        "fixed_non200": 0.0,
+        "max_qps": 18266.404,
+        "execs_per_s": 2328.459,
+        "dd_rw_pairs_per_s": 1504707.6911,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3459,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9997,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      },
+      "min": {
+        "fixed_qps": 1999.967,
+        "fixed_p50_ms": 0.5317,
+        "fixed_p99_ms": 0.9926,
+        "fixed_avg_ms": 0.3814,
+        "fixed_over_1ms_pct": 0.2125,
+        "fixed_non200": 0,
+        "max_qps": 18198.8837,
+        "execs_per_s": 2313.4488,
+        "dd_rw_pairs_per_s": 1496040.0355,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3386,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9995,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      },
+      "max": {
+        "fixed_qps": 1999.9708,
+        "fixed_p50_ms": 0.5358,
+        "fixed_p99_ms": 0.9938,
+        "fixed_avg_ms": 0.3949,
+        "fixed_over_1ms_pct": 0.34,
+        "fixed_non200": 0,
+        "max_qps": 18333.9243,
+        "execs_per_s": 2343.4692,
+        "dd_rw_pairs_per_s": 1513375.3468,
+        "idle_agent_cores": 0.0,
+        "fixed_agent_cores": 0.0,
+        "fixed_host_busy_cores": 0.3532,
+        "max_agent_cores": 0.0,
+        "max_web_cores": 0.9999,
+        "exec_agent_cores": 0.0,
+        "syscall_agent_cores": 0.0,
+        "agent_rss_mb_max": 0.0,
+        "agent_rss_mb_end": 0.0,
+        "main_agent_rss_mb_max": 0.0
+      }
+    },
+    "tetragon": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9479153564405,
+          "fixed_p50_ms": 0.5374434588686352,
+          "fixed_p99_ms": 0.9989247799152488,
+          "fixed_avg_ms": 0.49211235210000015,
+          "fixed_over_1ms_pct": 0.8858333333333334,
+          "fixed_non200": 0,
+          "max_qps": 14399.545655441008,
+          "execs_per_s": 1675.8279752300548,
+          "dd_rw_pairs_per_s": 281593.1582576381,
+          "idle_agent_cores": 0.0014991794606022705,
+          "fixed_agent_cores": 0.0021649678207837143,
+          "fixed_host_busy_cores": 0.4427230244600682,
+          "max_agent_cores": 0.001662909112503792,
+          "max_web_cores": 0.9996743755564186,
+          "exec_agent_cores": 0.5989561220857194,
+          "syscall_agent_cores": 0.004103731184071096,
+          "agent_rss_mb_max": 238.63671875,
+          "agent_rss_mb_end": 212.3359375,
+          "main_agent_rss_mb_max": 184.9609375
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9489024721786,
+          "fixed_p50_ms": 0.5387180345535149,
+          "fixed_p99_ms": 1.2430149447693315,
+          "fixed_avg_ms": 0.47839774032499943,
+          "fixed_over_1ms_pct": 1.3116666666666668,
+          "fixed_non200": 0,
+          "max_qps": 14398.702395106091,
+          "execs_per_s": 1602.969800348717,
+          "dd_rw_pairs_per_s": 281524.538278122,
+          "idle_agent_cores": 0.0018323598431510388,
+          "fixed_agent_cores": 0.002497809119957857,
+          "fixed_host_busy_cores": 0.4486311451280542,
+          "max_agent_cores": 0.0016629415899789785,
+          "max_web_cores": 0.9992328657876784,
+          "exec_agent_cores": 0.6221915776939697,
+          "syscall_agent_cores": 0.0027366171620732188,
+          "agent_rss_mb_max": 254.19921875,
+          "agent_rss_mb_end": 211.203125,
+          "main_agent_rss_mb_max": 201.140625
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9484,
+        "fixed_p50_ms": 0.5381,
+        "fixed_p99_ms": 1.121,
+        "fixed_avg_ms": 0.4853,
+        "fixed_over_1ms_pct": 1.0988,
+        "fixed_non200": 0.0,
+        "max_qps": 14399.124,
+        "execs_per_s": 1639.3989,
+        "dd_rw_pairs_per_s": 281558.8483,
+        "idle_agent_cores": 0.0017,
+        "fixed_agent_cores": 0.0023,
+        "fixed_host_busy_cores": 0.4457,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9995,
+        "exec_agent_cores": 0.6106,
+        "syscall_agent_cores": 0.0034,
+        "agent_rss_mb_max": 246.418,
+        "agent_rss_mb_end": 211.7695,
+        "main_agent_rss_mb_max": 193.0508
+      },
+      "min": {
+        "fixed_qps": 1999.9479,
+        "fixed_p50_ms": 0.5374,
+        "fixed_p99_ms": 0.9989,
+        "fixed_avg_ms": 0.4784,
+        "fixed_over_1ms_pct": 0.8858,
+        "fixed_non200": 0,
+        "max_qps": 14398.7024,
+        "execs_per_s": 1602.9698,
+        "dd_rw_pairs_per_s": 281524.5383,
+        "idle_agent_cores": 0.0015,
+        "fixed_agent_cores": 0.0022,
+        "fixed_host_busy_cores": 0.4427,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9992,
+        "exec_agent_cores": 0.599,
+        "syscall_agent_cores": 0.0027,
+        "agent_rss_mb_max": 238.6367,
+        "agent_rss_mb_end": 211.2031,
+        "main_agent_rss_mb_max": 184.9609
+      },
+      "max": {
+        "fixed_qps": 1999.9489,
+        "fixed_p50_ms": 0.5387,
+        "fixed_p99_ms": 1.243,
+        "fixed_avg_ms": 0.4921,
+        "fixed_over_1ms_pct": 1.3117,
+        "fixed_non200": 0,
+        "max_qps": 14399.5457,
+        "execs_per_s": 1675.828,
+        "dd_rw_pairs_per_s": 281593.1583,
+        "idle_agent_cores": 0.0018,
+        "fixed_agent_cores": 0.0025,
+        "fixed_host_busy_cores": 0.4486,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9997,
+        "exec_agent_cores": 0.6222,
+        "syscall_agent_cores": 0.0041,
+        "agent_rss_mb_max": 254.1992,
+        "agent_rss_mb_end": 212.3359,
+        "main_agent_rss_mb_max": 201.1406
+      }
+    },
+    "tetragon-net": {
+      "rounds": [
+        {
+          "round": "r1",
+          "fixed_qps": 1999.9505481227743,
+          "fixed_p50_ms": 0.5300198170201721,
+          "fixed_p99_ms": 0.9950648284501311,
+          "fixed_avg_ms": 0.3888903313,
+          "fixed_over_1ms_pct": 0.48,
+          "fixed_non200": 0,
+          "max_qps": 18255.599236926486,
+          "execs_per_s": 1684.6454971015999,
+          "dd_rw_pairs_per_s": 1486968.3539536227,
+          "idle_agent_cores": 0.0016658058693407446,
+          "fixed_agent_cores": 0.002498024983717653,
+          "fixed_host_busy_cores": 0.3674191374663073,
+          "max_agent_cores": 0.0016630169784519137,
+          "max_web_cores": 0.9994630929063657,
+          "exec_agent_cores": 0.615054585294874,
+          "syscall_agent_cores": 0.012912927688908801,
+          "agent_rss_mb_max": 240.46875,
+          "agent_rss_mb_end": 219.3046875,
+          "main_agent_rss_mb_max": 187.453125
+        },
+        {
+          "round": "r2",
+          "fixed_qps": 1999.9572687796647,
+          "fixed_p50_ms": 0.5324875428131098,
+          "fixed_p99_ms": 0.9953399889773935,
+          "fixed_avg_ms": 0.4028242901833335,
+          "fixed_over_1ms_pct": 0.5066666666666667,
+          "fixed_non200": 0,
+          "max_qps": 18251.172820185257,
+          "execs_per_s": 1691.3019630300205,
+          "dd_rw_pairs_per_s": 1499402.650728872,
+          "idle_agent_cores": 0.0018323936931472465,
+          "fixed_agent_cores": 0.00183184826942043,
+          "fixed_host_busy_cores": 0.3729156139464376,
+          "max_agent_cores": 0.0016622453675392006,
+          "max_web_cores": 0.9995446756544943,
+          "exec_agent_cores": 0.6460891518142844,
+          "syscall_agent_cores": 0.01883345047760472,
+          "agent_rss_mb_max": 215.26171875,
+          "agent_rss_mb_end": 215.26171875,
+          "main_agent_rss_mb_max": 163.69140625
+        }
+      ],
+      "median": {
+        "fixed_qps": 1999.9539,
+        "fixed_p50_ms": 0.5313,
+        "fixed_p99_ms": 0.9952,
+        "fixed_avg_ms": 0.3959,
+        "fixed_over_1ms_pct": 0.4933,
+        "fixed_non200": 0.0,
+        "max_qps": 18253.386,
+        "execs_per_s": 1687.9737,
+        "dd_rw_pairs_per_s": 1493185.5023,
+        "idle_agent_cores": 0.0017,
+        "fixed_agent_cores": 0.0022,
+        "fixed_host_busy_cores": 0.3702,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9995,
+        "exec_agent_cores": 0.6306,
+        "syscall_agent_cores": 0.0159,
+        "agent_rss_mb_max": 227.8652,
+        "agent_rss_mb_end": 217.2832,
+        "main_agent_rss_mb_max": 175.5723
+      },
+      "min": {
+        "fixed_qps": 1999.9505,
+        "fixed_p50_ms": 0.53,
+        "fixed_p99_ms": 0.9951,
+        "fixed_avg_ms": 0.3889,
+        "fixed_over_1ms_pct": 0.48,
+        "fixed_non200": 0,
+        "max_qps": 18251.1728,
+        "execs_per_s": 1684.6455,
+        "dd_rw_pairs_per_s": 1486968.354,
+        "idle_agent_cores": 0.0017,
+        "fixed_agent_cores": 0.0018,
+        "fixed_host_busy_cores": 0.3674,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9995,
+        "exec_agent_cores": 0.6151,
+        "syscall_agent_cores": 0.0129,
+        "agent_rss_mb_max": 215.2617,
+        "agent_rss_mb_end": 215.2617,
+        "main_agent_rss_mb_max": 163.6914
+      },
+      "max": {
+        "fixed_qps": 1999.9573,
+        "fixed_p50_ms": 0.5325,
+        "fixed_p99_ms": 0.9953,
+        "fixed_avg_ms": 0.4028,
+        "fixed_over_1ms_pct": 0.5067,
+        "fixed_non200": 0,
+        "max_qps": 18255.5992,
+        "execs_per_s": 1691.302,
+        "dd_rw_pairs_per_s": 1499402.6507,
+        "idle_agent_cores": 0.0018,
+        "fixed_agent_cores": 0.0025,
+        "fixed_host_busy_cores": 0.3729,
+        "max_agent_cores": 0.0017,
+        "max_web_cores": 0.9995,
+        "exec_agent_cores": 0.6461,
+        "syscall_agent_cores": 0.0188,
+        "agent_rss_mb_max": 240.4688,
+        "agent_rss_mb_end": 219.3047,
+        "main_agent_rss_mb_max": 187.4531
+      }
+    }
+  },
+  "noise": {
+    "overhead/falco": [
+      {
+        "round": "r1",
+        "rows": []
+      },
+      {
+        "round": "r2",
+        "rows": []
+      },
+      {
+        "round": "r3",
+        "rows": []
+      }
+    ],
+    "overhead/falco-all": [
+      {
+        "round": "r1",
+        "rows": [
+          {
+            "n": 20,
+            "rule": "Unexpected UDP Traffic",
+            "pod": "host"
+          },
+          {
+            "n": 17,
+            "rule": "Write below root",
+            "pod": "host"
+          }
+        ]
+      },
+      {
+        "round": "r2",
+        "rows": [
+          {
+            "n": 6,
+            "rule": "Unexpected UDP Traffic",
+            "pod": "host"
+          },
+          {
+            "n": 17,
+            "rule": "Write below root",
+            "pod": "host"
+          }
+        ]
+      },
+      {
+        "round": "r3",
+        "rows": [
+          {
+            "n": 6,
+            "rule": "Unexpected UDP Traffic",
+            "pod": "host"
+          },
+          {
+            "n": 17,
+            "rule": "Write below root",
+            "pod": "host"
+          }
+        ]
+      }
+    ],
+    "overhead/tetragon": [
+      {
+        "round": "r1",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      },
+      {
+        "round": "r2",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      },
+      {
+        "round": "r3",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      }
+    ],
+    "overhead/tetragon-bare": [
+      {
+        "round": "r1",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      },
+      {
+        "round": "r2",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      },
+      {
+        "round": "r3",
+        "rows": [
+          {
+            "n": 10014,
+            "type": "node_labels",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "node_labels",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "node_labels",
+            "pod": "web"
+          }
+        ]
+      }
+    ],
+    "overhead-extra/tetragon": [
+      {
+        "round": "r1",
+        "rows": [
+          {
+            "n": 5008,
+            "type": "process_exec",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "process_exec",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "process_exec",
+            "pod": "web"
+          },
+          {
+            "n": 5006,
+            "type": "process_exit",
+            "pod": "bench"
+          }
+        ]
+      },
+      {
+        "round": "r2",
+        "rows": [
+          {
+            "n": 5008,
+            "type": "process_exec",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "process_exec",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "process_exec",
+            "pod": "web"
+          },
+          {
+            "n": 5006,
+            "type": "process_exit",
+            "pod": "bench"
+          }
+        ]
+      }
+    ],
+    "overhead-extra/tetragon-net": [
+      {
+        "round": "r1",
+        "rows": [
+          {
+            "n": 5008,
+            "type": "process_exec",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "process_exec",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "process_exec",
+            "pod": "web"
+          },
+          {
+            "n": 5006,
+            "type": "process_exit",
+            "pod": "bench"
+          }
+        ]
+      },
+      {
+        "round": "r2",
+        "rows": [
+          {
+            "n": 5008,
+            "type": "process_exec",
+            "pod": "bench"
+          },
+          {
+            "n": 1,
+            "type": "process_exec",
+            "pod": "victim"
+          },
+          {
+            "n": 5,
+            "type": "process_exec",
+            "pod": "web"
+          },
+          {
+            "n": 5006,
+            "type": "process_exit",
+            "pod": "bench"
+          }
+        ]
+      }
+    ]
+  }
+}

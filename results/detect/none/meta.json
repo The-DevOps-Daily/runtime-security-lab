@@ -1,0 +1,13 @@
+{
+  "config": "none",
+  "date": "2026-11-29T00:30:45Z",
+  "kernel": "6.8.0-149-generic",
+  "code_sha": "10b488a3388f23fd",
+  "helm": [
+    {
+      "name": "gateway-api-crd",
+      "chart": "gateway-api-crd-1.6.301",
+      "app_version": "v1.6.3"
+    }
+  ]
+}

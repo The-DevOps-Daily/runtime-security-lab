@@ -1,0 +1,206 @@
+{
+  "RunType": "HTTP",
+  "Labels": "10.42.0.20/ , rtsec-1",
+  "StartTime": "2026-11-28T23:35:10.463191765Z",
+  "RequestedQPS": "2000",
+  "RequestedDuration": "1m0s",
+  "ActualQPS": 1999.9480124847194,
+  "ActualDuration": 60001559666,
+  "NumThreads": 16,
+  "GoMaxProcs": 4,
+  "NumCPU": 4,
+  "WarmupCalls": 16,
+  "Version": "1.77.0",
+  "DurationHistogram": {
+    "Count": 120000,
+    "Min": 0.000063155,
+    "Max": 0.00291851,
+    "Sum": 46.36449140300002,
+    "Avg": 0.0003863707616916668,
+    "StdDev": 0.00014938453803863675,
+    "Data": [
+      {
+        "Start": 0.000063155,
+        "End": 0.001,
+        "Percent": 99.7725,
+        "Count": 119727
+      },
+      {
+        "Start": 0.001,
+        "End": 0.002,
+        "Percent": 99.98583333333333,
+        "Count": 256
+      },
+      {
+        "Start": 0.002,
+        "End": 0.00291851,
+        "Percent": 100,
+        "Count": 17
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.0005326416875615991
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.0007673889437966691
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.0009082372975377112
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0009927463097823364
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.0015976562500000422
+      }
+    ]
+  },
+  "ErrorsDurationHistogram": {
+    "Count": 0,
+    "Min": 0,
+    "Max": 0,
+    "Sum": 0,
+    "Avg": 0,
+    "StdDev": 0,
+    "Data": null
+  },
+  "Exactly": 0,
+  "Jitter": false,
+  "Uniform": false,
+  "NoCatchUp": false,
+  "RunID": 0,
+  "AccessLoggerInfo": "",
+  "ID": "2026-11-28-233510_10_42_0_20_rtsec_1",
+  "RetCodes": {
+    "200": 120000
+  },
+  "IPCountMap": {
+    "10.42.0.20:80": 128
+  },
+  "Insecure": false,
+  "MTLS": false,
+  "CACert": "",
+  "Cert": "",
+  "Key": "",
+  "UnixDomainSocket": "",
+  "URL": "http://10.42.0.20/",
+  "NumConnections": 1,
+  "Compression": false,
+  "DisableFastClient": false,
+  "HTTP10": false,
+  "H2": false,
+  "DisableKeepAlive": false,
+  "AllowHalfClose": false,
+  "FollowRedirects": false,
+  "Resolve": "",
+  "HTTPReqTimeOut": 3000000000,
+  "UserCredentials": "",
+  "ContentType": "",
+  "Payload": "",
+  "MethodOverride": "",
+  "LogErrors": true,
+  "SequentialWarmup": false,
+  "ConnReuseRange": [
+    0,
+    0
+  ],
+  "NoResolveEachConn": false,
+  "Offset": 0,
+  "Resolution": 0.001,
+  "Sizes": {
+    "Count": 120000,
+    "Min": 1129,
+    "Max": 1134,
+    "Sum": 136079440,
+    "Avg": 1133.9953333333333,
+    "StdDev": 0.15268122176927007,
+    "Data": [
+      {
+        "Start": 1129,
+        "End": 1134,
+        "Percent": 100,
+        "Count": 120000
+      }
+    ]
+  },
+  "HeaderSizes": {
+    "Count": 120000,
+    "Min": 233,
+    "Max": 238,
+    "Sum": 28559440,
+    "Avg": 237.99533333333332,
+    "StdDev": 0.15268122200350182,
+    "Data": [
+      {
+        "Start": 233,
+        "End": 238,
+        "Percent": 100,
+        "Count": 120000
+      }
+    ]
+  },
+  "Sockets": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "SocketCount": 128,
+  "ConnectionStats": {
+    "Count": 128,
+    "Min": 0.000060296,
+    "Max": 0.00089768,
+    "Sum": 0.029680012,
+    "Avg": 0.00023187509375,
+    "StdDev": 0.0001776752304491188,
+    "Data": [
+      {
+        "Start": 0.000060296,
+        "End": 0.00089768,
+        "Percent": 100,
+        "Count": 128
+      }
+    ],
+    "Percentiles": [
+      {
+        "Percentile": 50,
+        "Value": 0.0004756912125984252
+      },
+      {
+        "Percentile": 75,
+        "Value": 0.0006866856062992126
+      },
+      {
+        "Percentile": 90,
+        "Value": 0.000813282242519685
+      },
+      {
+        "Percentile": 99,
+        "Value": 0.0008892402242519685
+      },
+      {
+        "Percentile": 99.9,
+        "Value": 0.0008968360224251969
+      }
+    ]
+  },
+  "AbortOn": 0
+}

@@ -1,0 +1,9 @@
+4    kill-shadow-read          k8s      enabled   4          lab         generic_kprobe   532.86 kB      enforce        0       0          0
+5    override-openat           k8s      enabled   5          lab         generic_kprobe   3.15 MB        enforce        0       0          0
+6    override-open             k8s      enabled   6          lab         generic_kprobe   3.16 MB        enforce        0       0          0
+7    kill-binwrite             k8s      enabled   7          lab         generic_kprobe   532.86 kB      enforce        0       0          0
+8    kill-connect              k8s      enabled   8          lab         generic_kprobe   532.86 kB      enforce        0       0          0
+9    override-connect          k8s      enabled   9          lab         generic_kprobe   3.15 MB        enforce        0       0          0
+10   kill-exec-tmp             k8s      enabled   10         lab         generic_kprobe   532.86 kB      enforce        0       0          0
+11   override-execve-tmp       k8s      enabled   11         lab         generic_kprobe   3.15 MB        enforce        0       0          0
+12   kill-shells               k8s      enabled   12         lab         generic_kprobe   532.86 kB      enforce        0       0          0

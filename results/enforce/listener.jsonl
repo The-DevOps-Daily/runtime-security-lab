@@ -1,0 +1,30 @@
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913716608756173, "end_ns": 1795913716611494975, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913719635373534, "end_ns": 1795913722002371733, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913737383454110, "end_ns": 1795913737386403672, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913740409912946, "end_ns": 1795913743000769644, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913758380842746, "end_ns": 1795913758383407683, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913761406575741, "end_ns": 1795913764002443209, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913779384088746, "end_ns": 1795913779387059078, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913782411144846, "end_ns": 1795913785000771852, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913800379541420, "end_ns": 1795913800381922486, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913803407525542, "end_ns": 1795913806002111402, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913939928879355, "end_ns": 1795913939929439122, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913942952307177, "end_ns": 1795913942952373565, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913945976887197, "end_ns": 1795913945976979330, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913949001454179, "end_ns": 1795913949001564717, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913952024131714, "end_ns": 1795913952024238648, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913955047026349, "end_ns": 1795913955047119829, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913958069683050, "end_ns": 1795913958069784193, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913961093306288, "end_ns": 1795913961093413089, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913964117307789, "end_ns": 1795913964117385774, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913967140800356, "end_ns": 1795913967140896031, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913977572192633, "end_ns": 1795913977572291072, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913980595049470, "end_ns": 1795913980595160191, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913983618920731, "end_ns": 1795913983619008619, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913986641255927, "end_ns": 1795913986641326886, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913989664377091, "end_ns": 1795913989664487577, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913992689060040, "end_ns": 1795913992689140369, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795913995711786409, "end_ns": 1795913995711966947, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795913998733813627, "end_ns": 1795913998733882287, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.37", "accept_ns": 1795914001757176675, "end_ns": 1795914001757260569, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.37", "accept_ns": 1795914004782045962, "end_ns": 1795914004782133825, "bytes": 0, "data": ""}

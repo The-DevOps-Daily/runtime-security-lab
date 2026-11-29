@@ -24,6 +24,10 @@ CASES = ["shell", "shadow", "binwrite", "outbound", "revshell", "miner", "kexec"
 SHELLS = {"/bin/sh", "/bin/ash", "/bin/bash", "/bin/dash", "/usr/bin/bash", "/bin/busybox"}
 BIN_DIRS = ("/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/", "/usr/local/bin/")
 WINDOW_AFTER_NS = 1_500_000_000
+# Every case starts with python -> sh (that is how the injection works), so
+# our custom "shell spawned by an application" rule fires in every window.
+# It only counts as a detection for the shell case itself.
+FALCO_SHELL_RULE = "Shell spawned by an application in a container"
 
 
 def jl(path):
@@ -139,6 +143,8 @@ def detect():
                 win = [e for e in events if lo <= e["t"] <= hi]
                 if cfg.startswith("tetragon"):
                     win = [e for e in win if TETRAGON_PREDICATES[name](e)]
+                elif name != "shell":
+                    win = [e for e in win if e["label"] != FALCO_SHELL_RULE]
                 if not win:
                     continue
                 hits += 1
@@ -164,7 +170,8 @@ def detect():
         if all_pipe:
             q = sorted(all_pipe)
             res["_event_to_disk_all_cases_ms"] = {
-                "n": len(q), "median": med(q), "p95": round(q[int(0.95 * (len(q) - 1))], 2), "max": round(q[-1], 2)}
+                "n": len(q), "median": med(q), "p95": round(q[int(0.95 * (len(q) - 1))], 2), "max": round(q[-1], 2),
+                "samples": [round(x, 2) for x in q]}
         out[cfg] = res
     return out
 
@@ -207,9 +214,9 @@ def enforce(name="enforce"):
     return out
 
 
-def overhead():
+def overhead(group="overhead"):
     out = {}
-    for cdir in sorted((R / "overhead").glob("*")):
+    for cdir in sorted((R / group).glob("*")):
         rounds = []
         for rdir in sorted(cdir.glob("r*")):
             snaps = {(s["phase"], s["at"]): s for s in jl(rdir / "snaps.jsonl")}
@@ -237,6 +244,11 @@ def overhead():
             rounds.append({
                 "round": rdir.name,
                 "fixed_qps": fixed["ActualQPS"], "fixed_p50_ms": pct[50], "fixed_p99_ms": pct[99],
+                # fortio's histogram buckets are 1 ms wide here, so p50/p99 are
+                # interpolated inside a bucket; the mean is exact
+                "fixed_avg_ms": fixed["DurationHistogram"]["Avg"] * 1000,
+                "fixed_over_1ms_pct": 100 * sum(b["Count"] for b in fixed["DurationHistogram"]["Data"]
+                                                if b["Start"] >= 0.001) / fixed["DurationHistogram"]["Count"],
                 "fixed_non200": errors,
                 "max_qps": mx["ActualQPS"],
                 "execs_per_s": ex["execs"] / (ex["ns"] / 1e9),
@@ -263,7 +275,7 @@ def overhead():
 def noise():
     """Alerts during the overhead rounds, where we ran no attacks at all."""
     out = {}
-    for cdir in sorted((R / "overhead").glob("*")):
+    for cdir in sorted(list((R / "overhead").glob("*")) + list((R / "overhead-extra").glob("*"))):
         per = []
         for rdir in sorted(cdir.glob("r*")):
             f = rdir / "alert-counts.txt"
@@ -275,13 +287,15 @@ def noise():
                 rows.append({"n": int(n), **json.loads(rec)})
             per.append({"round": rdir.name, "rows": rows})
         if per:
-            out[cdir.name] = per
+            out[f"{cdir.parent.name}/{cdir.name}"] = per
     return out
 
 
 def check_stamps():
     """Refuse to summarise interrupted runs or a set recorded with different code."""
-    for group, pattern in (("detect", "*"), ("overhead", "*/r*")):
+    for group, pattern in (("detect", "*"), ("overhead", "*/r*"), ("overhead-extra", "*/r*")):
+        if not (R / group).exists():
+            continue
         dirs = [d for d in (R / group).glob(pattern) if d.is_dir()]
         missing = [str(d) for d in dirs if not (d / "meta.json").exists()]
         if missing:
@@ -295,7 +309,9 @@ if __name__ == "__main__":
     check_stamps()
     summary = {"detect": detect(), "enforce": enforce() if (R / "enforce").exists() else [],
                "enforce_lsm": enforce("enforce-lsm") if (R / "enforce-lsm").exists() else [],
-               "overhead": overhead() if (R / "overhead").exists() else {}, "noise": noise()}
+               "overhead": overhead() if (R / "overhead").exists() else {},
+               "overhead_extra": overhead("overhead-extra") if (R / "overhead-extra").exists() else {},
+               "noise": noise()}
     (R / "summary").mkdir(exist_ok=True)
     (R / "summary" / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
@@ -316,18 +332,21 @@ if __name__ == "__main__":
     md += ["", "Event time to alert on disk, first alert of every detected case:", ""]
     for cfg, res in summary["detect"].items():
         if "_event_to_disk_all_cases_ms" in res:
-            md.append(f"- {cfg}: {res['_event_to_disk_all_cases_ms']}")
+            stats = {k: v for k, v in res["_event_to_disk_all_cases_ms"].items() if k != "samples"}
+            md.append(f"- {cfg}: {stats}")
     md += ["", "## Enforcement (Tetragon)", "",
            "| policy | case | runs | exit codes | output leaked | file left | TCP accepted | bytes to attacker | attack worked |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in summary["enforce"] + summary["enforce_lsm"]:
         md.append(f"| {r['policy']} | {r['case']} | {r['runs']} | {r['exit_codes']} | {r['output_leaked']} | "
                   f"{r['file_left'] or '-'} | {r['tcp_accepted']} | {r['tcp_bytes_received']} | {r['attack_worked']} |")
-    if summary["overhead"]:
-        keys = list(next(iter(summary["overhead"].values()))["median"])
-        md += ["", "## Overhead (median of rounds)", "", "| metric | " + " | ".join(summary["overhead"]) + " |",
-               "| --- |" + " --- |" * len(summary["overhead"])]
+    for title, grp in (("Overhead (median of 3 rounds)", summary["overhead"]),
+                       ("Overhead, second session (median of 2 rounds)", summary["overhead_extra"])):
+        if not grp:
+            continue
+        keys = list(next(iter(grp.values()))["median"])
+        md += ["", f"## {title}", "", "| metric | " + " | ".join(grp) + " |", "| --- |" + " --- |" * len(grp)]
         for k in keys:
-            md.append(f"| {k} | " + " | ".join(f"{v['median'][k]:.3f}" for v in summary["overhead"].values()) + " |")
+            md.append(f"| {k} | " + " | ".join(f"{v['median'][k]:.3f}" for v in grp.values()) + " |")
     (R / "summary" / "summary.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

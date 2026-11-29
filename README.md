@@ -11,7 +11,7 @@ You need a throwaway Ubuntu 24.04 amd64 host and a root shell. We used a 4 vCPU 
 ```bash
 git clone https://github.com/The-DevOps-Daily/runtime-security-lab && cd runtime-security-lab
 scripts/00-bootstrap.sh                     # as root: k3s, helm, fortio, builds the victim image
-scripts/60-run-all.sh 2>&1 | tee run.log    # detection, enforcement, overhead (~1.5 h)
+scripts/60-run-all.sh 2>&1 | tee run.log    # detection, enforcement, overhead (~2 h)
 python3 analysis/summarize.py results       # writes results/summary/
 ```
 
@@ -54,6 +54,8 @@ NODE_IP is the droplet's public address, so the connections go to a non-cluster 
 | `falco-all` | the same plus Falco's incubating and sandbox rulesets |
 | `tetragon-bare` | Tetragon 1.8.0 (chart 1.8.0), no TracingPolicy: process exec/exit events only |
 | `tetragon` | the same plus the two policies in `k8s/tetragon/detect/` |
+| `tetragon-net` | the same with only the `tcp_connect` policy (overhead only) |
+| `falco-custom` | stable rules plus the three rules in `k8s/falco/values-custom-rules.yaml` |
 
 Everything else is chart defaults. Versions are pinned in `scripts/versions.env`.
 
@@ -70,8 +72,60 @@ Tetragon has no ruleset. A case counts as detected by Tetragon when an event mat
 | `40-overhead.sh` | idle 60 s, fortio 2,000 req/s for 60 s, fortio unlimited for 30 s, 5,000 execs, 2,000,000 one-byte dd reads and writes; agent CPU and memory per phase (`procsnap.py`) |
 | `50-enforce.sh` | applies each policy in `k8s/tetragon/enforce/` (or `enforce-lsm/`) and records what still got through |
 | `60-run-all.sh` | all of it, overhead in 3 rounds with the order rotated |
+| `62-overhead-extra.sh` | second overhead session: none, tetragon, tetragon-net (connect policy only) |
+| `70-enable-bpf-lsm.sh` | adds `bpf` to the active LSMs and reboots, for `SET=lsm 50-enforce.sh` |
+| `code-sha.sh` | the hash stamped into every `meta.json` |
 | `analysis/summarize.py` | `results/` to `results/summary/`; refuses interrupted or mixed-code runs |
 
 ## Results
 
-See `results/summary/summary.md` (generated) and the post. Raw files are in `results/`.
+All numbers come from `results/summary/summary.json`, which `analysis/summarize.py` builds from the raw files. Host: DigitalOcean CPU-Optimized droplet, 4 dedicated vCPUs, 8 GB, Ubuntu 24.04, kernel 6.8.0-149, run on 2026-11-28 and 29.
+
+Detection, 10 runs per case (runs caught):
+
+| case | falco | falco-all | falco-custom | tetragon-bare | tetragon |
+| --- | --- | --- | --- | --- | --- |
+| shell from the web process | 0 | 0 | 10 | 10 | 10 |
+| read /etc/shadow | 10 | 10 | 10 | 0 | 10 |
+| write into /usr/bin | 0 | 10 | 10 | 0 | 10 |
+| outbound connection | 0 | 10 | 10 | 0 | 10 |
+| reverse shell | 10 | 10 | 10 | 0 | 10 |
+| fake miner from /tmp | 10 | 10 | 10 | 10 | 10 |
+| kubectl exec shell | 10 | 10 | 10 | 10 | 10 |
+
+Every attack worked in all 10 runs of the `none` config (delivery check in `attack_worked`).
+
+Kernel event to alert on disk, first alert per run: Falco stable median 1.5 ms, p95 21.0 ms, max 24.4 ms; Tetragon with policies median 0.7 ms, p95 1.4 ms, max 3.0 ms.
+
+Overhead, median of 3 rounds, relative to no agent:
+
+| | falco | falco-all | tetragon-bare | tetragon |
+| --- | --- | --- | --- | --- |
+| nginx max req/s (1 CPU) | -11.9% | -12.7% | -0.1% | -21.5% |
+| fork+exec per second | -12.5% | -12.3% | -27.6% | -30.4% |
+| 1-byte read+write pairs per second | -15.3% | -14.8% | -0.5% | -81.3% |
+| p99 at 2,000 req/s | +3 us | +3 us | 0 | +6 us |
+
+Mean request time at 2,000 req/s: none 0.396 ms, falco 0.428, falco-all 0.425, tetragon-bare 0.398, tetragon 0.469. fortio's histogram buckets were 1 ms wide, so the summary also reports the share of requests over 1 ms rather than leaning on interpolated p99s.
+
+A second session (`overhead-extra/`, 2 rounds) isolates the file-access policy: with only the `tcp_connect` policy (`tetragon-net`), nginx max req/s and 1-byte I/O were within 1% of no agent; with both policies, -21% and -81% again.
+
+BPF LSM (`enforce-lsm/`, after `70-enable-bpf-lsm.sh`): `lsm-file`, `lsm-connect` and `lsm-exec-tmp` returned EPERM in 5 of 5 runs each, with no handshake to the listener. `lsm-file` refuses the write but, like `kill-binwrite`, leaves the empty file the shell created when it opened it.
+
+Enforcement (Tetragon, 5 runs per case): see `results/summary/summary.md`. In short, `Override` stopped every operation it targeted; `Sigkill` stopped every process, but the TCP handshake to the listener still completed (10 of 10) and `kill-binwrite` left an empty file; `override-openat` blocked nothing because musl calls `open()`.
+
+## Which code produced which results
+
+Each `meta.json` carries `code_sha`, from `scripts/code-sha.sh` (LC_ALL=C sorted).
+
+| results | code_sha | commit |
+| --- | --- | --- |
+| `overhead/`, `superseded-run1/` | 412e263eef203869 | first commit |
+| `detect/`, `enforce/` | 10b488a3388f23fd | second commit |
+| `overhead-extra/`, `enforce-lsm/` | 405e14e198921692 | third commit |
+
+The changes between them add configurations and scripts (`falco-custom`, `tetragon-bare` detection, `kill-connect-syscall`, `tetragon-net`, the LSM set); none changes how an existing configuration is installed or measured.
+
+One earlier attempt was stopped and its data was not kept: the harness removed the dropped files inside the case window, and a failed `unlink` in `/usr/bin` made Falco's `Modify binary dirs` rule fire in every case. The cleanup now runs 2 s after each case, outside the window, and only removes files that exist. That fix made Falco's incubating and sandbox ruleset look worse (it lost a false shell-case detection), not better.
+
+Polling for progress over SSH during the runs started a few short processes on the host every 30 to 60 seconds, in every configuration.

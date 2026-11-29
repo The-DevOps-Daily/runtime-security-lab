@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Install or remove one tool configuration.
-#   20-tool.sh install   <none|falco|falco-all|falco-custom|tetragon-bare|tetragon>
+#   20-tool.sh install   <none|falco|falco-all|falco-custom|tetragon-bare|tetragon|tetragon-net>
 #   20-tool.sh uninstall
 # tetragon-bare = chart defaults, no TracingPolicy (exec/exit events only).
 # tetragon      = chart defaults + the two policies in k8s/tetragon/detect/.
+# tetragon-net  = chart defaults + only the outbound-connect policy, to see
+#                 what the file-access policy costs on its own.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/versions.env
@@ -44,12 +46,13 @@ case "${1:-}" in
         done
         kubectl -n falco logs ds/falco -c falco | grep -E "Falco version|Loading rules|Enabled event|driver|engine" | head -20
         ;;
-      tetragon|tetragon-bare)
+      tetragon|tetragon-bare|tetragon-net)
         helm install tetragon cilium/tetragon --version "$TETRAGON_CHART" -n kube-system \
           -f k8s/tetragon/values.yaml --wait --timeout 5m >/dev/null
         kubectl -n kube-system rollout status ds/tetragon --timeout=300s
-        if [ "$cfg" = tetragon ]; then
-          kubectl apply -f k8s/tetragon/detect/
+        if [ "$cfg" != tetragon-bare ]; then
+          if [ "$cfg" = tetragon ]; then kubectl apply -f k8s/tetragon/detect/
+          else kubectl apply -f k8s/tetragon/detect/outbound-connect.yaml; fi
           sleep 5
           kubectl exec -n kube-system ds/tetragon -c tetragon -- tetra tracingpolicy list
         fi

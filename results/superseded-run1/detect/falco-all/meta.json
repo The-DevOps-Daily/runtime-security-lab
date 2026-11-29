@@ -1,0 +1,18 @@
+{
+  "config": "falco-all",
+  "date": "2026-11-28T23:21:51Z",
+  "kernel": "6.8.0-149-generic",
+  "code_sha": "412e263eef203869",
+  "helm": [
+    {
+      "name": "falco",
+      "chart": "falco-9.2.2",
+      "app_version": "0.45.2"
+    },
+    {
+      "name": "gateway-api-crd",
+      "chart": "gateway-api-crd-1.6.301",
+      "app_version": "v1.6.3"
+    }
+  ]
+}

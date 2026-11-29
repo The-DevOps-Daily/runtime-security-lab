@@ -1,0 +1,20 @@
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908422611477900, "end_ns": 1795908422614452422, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908425637989780, "end_ns": 1795908428001168981, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908443380285106, "end_ns": 1795908443382869187, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908446405568037, "end_ns": 1795908449002526445, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908464380009788, "end_ns": 1795908464382514915, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908467407841727, "end_ns": 1795908470002488798, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908485384231228, "end_ns": 1795908485387187895, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908488411834433, "end_ns": 1795908491001886721, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908506385172995, "end_ns": 1795908506387993996, "bytes": 152, "data": "bash: cannot set terminal process group (1): Not a tty\nbash: no job control in this shell\nvictim:/# echo rtsec-revshell-ok; exit\nrtsec-revshell-ok\nexit\n"}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908509410601441, "end_ns": 1795908512001435605, "bytes": 83, "data": "{\"id\":1,\"method\":\"login\",\"params\":{\"login\":\"44AFFq5kSiGBoZ\",\"agent\":\"xmrig/6.22\"}}\n"}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908645854754794, "end_ns": 1795908645854851821, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908648877883862, "end_ns": 1795908648877975678, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908651900205208, "end_ns": 1795908651900293900, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908654924232650, "end_ns": 1795908654924305284, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908657947629566, "end_ns": 1795908657947727939, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908660973103368, "end_ns": 1795908660973206747, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908663998577881, "end_ns": 1795908663998686913, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908667021461575, "end_ns": 1795908667021587681, "bytes": 0, "data": ""}
+{"port": 4444, "peer": "10.42.0.19", "accept_ns": 1795908670044056051, "end_ns": 1795908670044134523, "bytes": 0, "data": ""}
+{"port": 3333, "peer": "10.42.0.19", "accept_ns": 1795908673067689240, "end_ns": 1795908673067781403, "bytes": 0, "data": ""}

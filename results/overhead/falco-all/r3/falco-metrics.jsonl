@@ -1,0 +1,13 @@
+{"evt.time":1795910899602272000,"falco.cpu_usage_perc":95.2,"falco.memory_rss_mb":115.6,"falco.num_evts":0,"scap.n_drops":0,"scap.n_evts":29}
+{"evt.time":1795910913602884000,"falco.cpu_usage_perc":10.5,"falco.memory_rss_mb":106.1,"falco.num_evts":26588,"scap.n_drops":0,"scap.n_evts":32914}
+{"evt.time":1795910928494694000,"falco.cpu_usage_perc":6.0,"falco.memory_rss_mb":106.2,"falco.num_evts":59361,"scap.n_drops":0,"scap.n_evts":74855}
+{"evt.time":1795910943739299000,"falco.cpu_usage_perc":4.7,"falco.memory_rss_mb":106.5,"falco.num_evts":111604,"scap.n_drops":0,"scap.n_evts":144614}
+{"evt.time":1795910958649025000,"falco.cpu_usage_perc":3.9,"falco.memory_rss_mb":106.5,"falco.num_evts":147380,"scap.n_drops":0,"scap.n_evts":190884}
+{"evt.time":1795910973747559000,"falco.cpu_usage_perc":3.4,"falco.memory_rss_mb":106.6,"falco.num_evts":179175,"scap.n_drops":0,"scap.n_evts":231604}
+{"evt.time":1795910988512642000,"falco.cpu_usage_perc":3.0,"falco.memory_rss_mb":106.6,"falco.num_evts":208627,"scap.n_drops":0,"scap.n_evts":270392}
+{"evt.time":1795911003490623000,"falco.cpu_usage_perc":3.0,"falco.memory_rss_mb":107.1,"falco.num_evts":275537,"scap.n_drops":0,"scap.n_evts":359400}
+{"evt.time":1795911018488691000,"falco.cpu_usage_perc":3.2,"falco.memory_rss_mb":106.6,"falco.num_evts":397674,"scap.n_drops":0,"scap.n_evts":521807}
+{"evt.time":1795911033482537000,"falco.cpu_usage_perc":3.3,"falco.memory_rss_mb":106.7,"falco.num_evts":514832,"scap.n_drops":0,"scap.n_evts":677174}
+{"evt.time":1795911048490618000,"falco.cpu_usage_perc":3.4,"falco.memory_rss_mb":106.7,"falco.num_evts":634413,"scap.n_drops":0,"scap.n_evts":836071}
+{"evt.time":1795911063482540000,"falco.cpu_usage_perc":4.2,"falco.memory_rss_mb":106.7,"falco.num_evts":1017849,"scap.n_drops":0,"scap.n_evts":1349592}
+{"evt.time":1795911078482531000,"falco.cpu_usage_perc":5.9,"falco.memory_rss_mb":106.7,"falco.num_evts":1763172,"scap.n_drops":0,"scap.n_evts":2344045}
