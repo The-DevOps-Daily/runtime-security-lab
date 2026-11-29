@@ -128,4 +128,6 @@ The changes between them add configurations and scripts (`falco-custom`, `tetrag
 
 One earlier attempt was stopped and its data was not kept: the harness removed the dropped files inside the case window, and a failed `unlink` in `/usr/bin` made Falco's `Modify binary dirs` rule fire in every case. The cleanup now runs 2 s after each case, outside the window, and only removes files that exist. That fix made Falco's incubating and sandbox ruleset look worse (it lost a false shell-case detection), not better.
 
+In the first session, the Tetragon `alert-counts.txt` files label every line `node_labels`: a jq bug picked the wrong key, so those counts are per pod only. The second session's files have the event types.
+
 Polling for progress over SSH during the runs started a few short processes on the host every 30 to 60 seconds, in every configuration.
